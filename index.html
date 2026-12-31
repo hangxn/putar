@@ -66,6 +66,9 @@ h1{font-size:clamp(30px,4.2vw,52px);line-height:.98;font-weight:900;letter-spaci
 #addBag:hover{transform:translateY(-2px)}
 #addBag:active{transform:scale(.96)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(14px)}
+#tracks{max-height:308px;overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+.track:disabled{opacity:.38;cursor:not-allowed}
+.track .yt{margin-left:auto;font:700 9px ui-monospace,monospace;letter-spacing:.08em}
 .card h2{font:800 11px ui-monospace,monospace;letter-spacing:.26em;color:var(--dim);margin-bottom:10px}
 .track{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--dim);padding:9px 10px;border-radius:10px;font:700 13px inherit;cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
 .track:hover{background:rgba(255,255,255,.07);color:var(--ink)}
@@ -93,24 +96,47 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;bord
 #toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);background:var(--ink);color:#111;font:800 13px inherit;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.4s var(--ease);z-index:9}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){
- main{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:10px;padding:0 14px 6px}
- #rail{order:3;height:86px}
- .spine{writing-mode:horizontal-tb;transform:none;font-size:9px;padding:8px 2px;align-items:flex-start}
- .spine:hover{transform:translateY(-6px)}
- #stage{order:1;gap:6px;overflow:hidden}
- #deck{width:min(34vh,78vw)}
- #year b{font-size:24px}
- #panel{order:2;overflow:visible}
- h1{font-size:28px}
- .booth{display:none}
- #search{width:92px;padding:8px 11px}
- .tag{display:none}
- .pill button{padding:8px 10px}
- header{gap:8px;padding:12px 14px}
- #deck{width:min(36vh,84vw)}
+ body{overflow:hidden}
+ #app{height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
+ header{gap:7px;padding:10px 12px 6px}
+ .logo{font-size:18px}.logo .disc{width:24px;height:24px}
+ .tag,.booth{display:none}
+ #search{width:88px;padding:8px 10px;font-size:12px}
+ .pill button{padding:8px 9px;font-size:11px}
+ main{display:flex;flex-direction:column;gap:8px;padding:2px 12px 8px;min-height:0;overflow:hidden}
+ #stage{order:1;flex:none;gap:2px}
+ #deck{width:min(30dvh,72vw)}
+ #year b{font-size:20px}
+ #panel{order:2;flex:1;min-height:0;overflow-y:auto;gap:9px;padding-bottom:2px}
+ .meta{font-size:10px}
+ h1{font-size:25px}
+ .badges{gap:6px}.badge{padding:3px 7px;font-size:10px}.price{font-size:17px}
+ #addBag{padding:9px 14px;font-size:12px}
+ .card{padding:11px;border-radius:14px}
+ #tracks{max-height:168px}
+ .track{padding:8px}
+ #ytWrap{aspect-ratio:16/7}
+ /* buku album: rak spine horizontal nempel bawah */
+ #rail{order:3;flex:none;height:104px;overflow-x:auto;overflow-y:hidden;gap:5px;padding:8px 2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #rail::-webkit-scrollbar{display:none}
+ .spine{flex:0 0 34px;height:100%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;padding:8px 0;border-radius:5px 5px 2px 2px}
+ .spine:hover,.spine:focus-visible{transform:rotate(180deg) translateY(6px)}
+ .spine.hide{display:none}
+ footer{padding:6px 12px;font-size:9px}
  footer span:last-child{display:none}
- body{overflow-y:auto;overflow-x:hidden}
- #app{height:auto;min-height:100dvh}
+ #toast{bottom:150px;max-width:92vw;text-align:center}
+}
+@media(max-width:900px) and (max-height:500px){
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr) auto;gap:6px 12px}
+ #stage{grid-column:1;grid-row:1;justify-content:center}
+ #deck{width:min(52dvh,40vw)}
+ #year b{font-size:17px}
+ #panel{grid-column:2;grid-row:1}
+ h1{font-size:21px}
+ #tracks{max-height:104px}
+ #ytWrap{aspect-ratio:16/6}
+ #rail{grid-column:1/-1;grid-row:2;height:72px}
+ header{padding:7px 12px 3px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -156,7 +182,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;bord
      <button id="addBag">+ MASUK TAS</button>
     </div>
    </div>
-   <div class="card"><h2>DAFTAR LAGU — KETUK BUAT PUTAR</h2><div id="tracks"></div></div>
+   <div class="card"><h2 id="trackHead">DAFTAR LAGU LENGKAP — KETUK BUAT PUTAR</h2><div id="tracks"></div></div>
    <div class="card">
     <h2>PEMUTAR — AUDIO ASLI DARI YOUTUBE ↗</h2>
     <div id="ytWrap"><div id="yt"></div></div>
@@ -184,16 +210,16 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;bord
 <div id="toast" role="status"></div>
 <script>
 const ALBUMS=[
- {artist:"Linkin Park",title:"Meteora",genre:"Alternative",year:2003,price:"$32",dur:"37 MENIT",vinyl:"#17171c",label:"#c8b48a",spine:"#4a3b28",bg:["#6b543a","#2c2620","#8a6f4d"],tracks:[["Numb","kXYiU_JCYtU"],["Faint","LYU-8IFcDPw"],["Breaking the Habit","v2H4l9RpkwM"]]},
- {artist:"Billie Eilish",title:"Hit Me Hard and Soft",genre:"Alt Pop",year:2024,price:"$34",dur:"44 MENIT",vinyl:"#123a6e",label:"#7fc4e8",spine:"#0e3a5c",bg:["#0d4d7a","#06263f","#1b7fae"],tracks:[["Birds of a Feather","d5gf9dXbPi0"],["Lunch","MB3VkzPdgLA"],["Chihiro","BY_XwvKogC8"]]},
- {artist:"Michael Jackson",title:"Thriller",genre:"Pop",year:1982,price:"$38",dur:"42 MENIT",vinyl:"#141416",label:"#e8e3d5",spine:"#7a1622",bg:["#8c1d2f","#2b0d14","#c94f5e"],tracks:[["Billie Jean","Zi_XLOBDo_Y"],["Beat It","oRdxUFDoQe0"],["Thriller","sOnqjkJTMaA"]]},
- {artist:"Daft Punk",title:"Random Access Memories",genre:"Electronic",year:2013,price:"$36",dur:"74 MENIT",vinyl:"#1c1a14",label:"#e8c96a",spine:"#8a6d1f",bg:["#a8842c","#3a2f10","#e0b84f"],tracks:[["Get Lucky","5NV6Rdv1a3I"],["Instant Crush","a5uQMwRMHcs"],["Lose Yourself to Dance","NF-kLy44Hls"]]},
- {artist:"Arctic Monkeys",title:"AM",genre:"Indie Rock",year:2013,price:"$30",dur:"42 MENIT",vinyl:"#101012",label:"#f0ead8",spine:"#1d1d22",bg:["#3a3a42","#101014","#6e6e7a"],tracks:[["Do I Wanna Know?","bpOSxM0rNPM"],["R U Mine?","VQH8ZTgna3Q"],["Why'd You Only Call Me When You're High?","6366dxFf-Os"]]},
- {artist:"The Weeknd",title:"After Hours",genre:"R&B",year:2020,price:"$33",dur:"56 MENIT",vinyl:"#5c0f16",label:"#e8452c",spine:"#8c1420",bg:["#a01824","#2c050a","#e8452c"],tracks:[["Blinding Lights","4NRXx6U8ABQ"],["Save Your Tears","XXYlFuWEuKI"],["Heartless","1DpH-icPpl0"]]},
- {artist:"Dua Lipa",title:"Future Nostalgia",genre:"Dance Pop",year:2020,price:"$31",dur:"37 MENIT",vinyl:"#d94f8e",label:"#ffd3e6",spine:"#c23a78",bg:["#e05c9c","#4a1030","#7a5ce0"],tracks:[["Levitating","TUVcZfQe-Kw"],["Don't Start Now","oygrmJFKYZY"],["Physical","9HDEHj2yzew"]]},
- {artist:"Nirvana",title:"Nevermind",genre:"Grunge",year:1991,price:"$29",dur:"49 MENIT",vinyl:"#12262e",label:"#9fd4e0",spine:"#175263",bg:["#1b6a80","#082830","#3fa8bf"],tracks:[["Smells Like Teen Spirit","hTWKbfoikeg"],["Come As You Are","vabnZ9-ex7o"],["Lithium","pkcJEvMcnEg"]]},
- {artist:"Adele",title:"25",genre:"Soul Pop",year:2015,price:"$30",dur:"48 MENIT",vinyl:"#201a16",label:"#d8c8b0",spine:"#5c4a38",bg:["#7a6248","#2a2018","#b09468"],tracks:[["Hello","YQHsXMglC9A"],["When We Were Young","DDWKuo3gXMQ"],["Send My Love","fk4BbF7B29w"]]},
- {artist:"Tame Impala",title:"Currents",genre:"Psychedelic",year:2015,price:"$32",dur:"51 MENIT",vinyl:"#3a1c5c",label:"#c9a0e8",spine:"#5c2c8c",bg:["#6e3aa8","#241040","#e07a3a"],tracks:[["The Less I Know the Better","2SUwOgmvzK4"],["Let It Happen","pFptt7Cargc"]]}
+ {artist:"Linkin Park",title:"Meteora",genre:"Alternative",year:2003,price:"$32",dur:"37 MENIT",vinyl:"#17171c",label:"#c8b48a",spine:"#4a3b28",bg:["#6b543a","#2c2620","#8a6f4d"],tracks:[["Foreword","9dDXtllCa_A"],["Don't Stay","qq1UEeS1a7c"],["Somewhere I Belong","zsCD5XCu6CM"],["Lying from You","_c3XfcyQ45w"],["Hit the Floor","iYUK2-AMHlg"],["Easier to Run","Br91hWUrmII"],["Faint","LYU-8IFcDPw"],["Figure.09","6dEAeCHQrBs"],["Breaking the Habit","v2H4l9RpkwM"],["From the Inside","YLHpvjrFpe0"],["Nobody's Listening","raKxf5M30Qc"],["Session","VWztwocVnZM"],["Numb","kXYiU_JCYtU"]]},
+ {artist:"Billie Eilish",title:"Hit Me Hard and Soft",genre:"Alt Pop",year:2024,price:"$34",dur:"44 MENIT",vinyl:"#123a6e",label:"#7fc4e8",spine:"#0e3a5c",bg:["#0d4d7a","#06263f","#1b7fae"],tracks:[["Skinny","g6YSdMnCOCU"],["Lunch","MB3VkzPdgLA"],["Chihiro","BY_XwvKogC8"],["Birds of a Feather","d5gf9dXbPi0"],["Wildflower","l08Zw-RY__Q"],["The Greatest","WkdQhfDRBKs"],["L'Amour de Ma Vie","am5FI9DkO80"],["The Diner","gDVw1l6QDOg"],["Bittersuite","LmVw3u3SxoA"],["Blue","_IjWFq1c5M4"]]},
+ {artist:"Michael Jackson",title:"Thriller",genre:"Pop",year:1982,price:"$38",dur:"42 MENIT",vinyl:"#141416",label:"#e8e3d5",spine:"#7a1622",bg:["#8c1d2f","#2b0d14","#c94f5e"],tracks:[["Wanna Be Startin' Somethin'","1XMvPTFzgVU"],["Baby Be Mine","O3tnOVideSo"],["The Girl Is Mine","8GB9BULxZ8c"],["Thriller","sOnqjkJTMaA"],["Beat It","oRdxUFDoQe0"],["Billie Jean","Zi_XLOBDo_Y"],["Human Nature","ElN_4vUvTPs"],["P.Y.T. (Pretty Young Thing)","1ZZQuj6htF4"],["The Lady in My Life","cJLH5yXoqi8"]]},
+ {artist:"Daft Punk",title:"Random Access Memories",genre:"Electronic",year:2013,price:"$36",dur:"74 MENIT",vinyl:"#1c1a14",label:"#e8c96a",spine:"#8a6d1f",bg:["#a8842c","#3a2f10","#e0b84f"],tracks:[["Give Life Back to Music","IluRBvnYMoY"],["The Game of Love","ajGKWk0auOc"],["Giorgio by Moroder","zhl-Cs1-sG4"],["Within","cuj__JnGWLg"],["Instant Crush","a5uQMwRMHcs"],["Lose Yourself to Dance","NF-kLy44Hls"],["Touch","0Gkhol2Q1og"],["Get Lucky","5NV6Rdv1a3I"],["Beyond","3T0NqvdUiWI"],["Motherboard","wz7YiQdNmZ8"],["Fragments of Time","_ScM9pKlCfo"],["Doin' It Right","LL-gyhZVvx0"],["Contact","JI5noh4OyXc"]]},
+ {artist:"Arctic Monkeys",title:"AM",genre:"Indie Rock",year:2013,price:"$30",dur:"42 MENIT",vinyl:"#101012",label:"#f0ead8",spine:"#1d1d22",bg:["#3a3a42","#101014","#6e6e7a"],tracks:[["Do I Wanna Know?","bpOSxM0rNPM"],["R U Mine?","VQH8ZTgna3Q"],["One for the Road","qN7gSMPQFss"],["Arabella","Nj8r3qmOoZ8"],["I Want It All","aNNExOnxxWA"],["No. 1 Party Anthem","mGUjVbsYG6E"],["Mad Sounds","up5DEICL_Q0"],["Fireside","8-LewaeKejM"],["Why'd You Only Call Me When You're High?","6366dxFf-Os"],["Snap Out of It","H8tLS_NOWLs"],["Knee Socks","lyO-Sveg6a8"],["I Wanna Be Yours","nyuo9-OjNNg"]]},
+ {artist:"The Weeknd",title:"After Hours",genre:"R&B",year:2020,price:"$33",dur:"56 MENIT",vinyl:"#5c0f16",label:"#e8452c",spine:"#8c1420",bg:["#a01824","#2c050a","#e8452c"],tracks:[["Alone Again","JH398xAYpZA"],["Too Late","Wh8DT09QCHI"],["Hardest to Love","pM3nIOYF2W8"],["Scared to Live","MzsU_sn2aIE"],["Snowchild","UxPEFFHA4xw"],["Escape from LA","vsARlcGW0jE"],["Heartless","1DpH-icPpl0"],["Faith","RcS_8-a-sMg"],["Blinding Lights","4NRXx6U8ABQ"],["In Your Eyes","dqRZDebPIGs"],["Save Your Tears","XXYlFuWEuKI"],["Repeat After Me (Interlude)","CE-Iy24NOTY"],["After Hours","ygTZZpVkmKg"],["Until I Bleed Out","i58MNnk6BhY"]]},
+ {artist:"Dua Lipa",title:"Future Nostalgia",genre:"Dance Pop",year:2020,price:"$31",dur:"37 MENIT",vinyl:"#d94f8e",label:"#ffd3e6",spine:"#c23a78",bg:["#e05c9c","#4a1030","#7a5ce0"],tracks:[["Future Nostalgia","8EJ-vZyBzOQ"],["Don't Start Now","oygrmJFKYZY"],["Cool","uY8tAKDVxK8"],["Physical","9HDEHj2yzew"],["Levitating","TUVcZfQe-Kw"],["Pretty Please","ylzhMn6MlVc"],["Hallucinate","qcZ7e9EOQTY"],["Love Again","BC19kwABFwc"],["Break My Heart","Nj2U6rhnucI"],["Good in Bed","bJKr_XQIALk"],["Boys Will Be Boys","k0QWX2M7W7M"]]},
+ {artist:"Nirvana",title:"Nevermind",genre:"Grunge",year:1991,price:"$29",dur:"49 MENIT",vinyl:"#12262e",label:"#9fd4e0",spine:"#175263",bg:["#1b6a80","#082830","#3fa8bf"],tracks:[["Smells Like Teen Spirit","hTWKbfoikeg"],["In Bloom","PbgKEjNBHqM"],["Come As You Are","vabnZ9-ex7o"],["Breed","J6EDW5WFb2M"],["Lithium","pkcJEvMcnEg"],["Polly","DrlaVYKWeLU"],["Territorial Pissings","9yNPgx0swCM"],["Drain You","AJUpHxlJUNQ"],["Lounge Act","dZqpol8Yrq8"],["Stay Away","vnHm-u4IYuo"],["On a Plain","c023U4oQGr4"],["Something in the Way","4VxdufqB9zg"],["Endless, Nameless","uj1PagCfejs"]]},
+ {artist:"Adele",title:"25",genre:"Soul Pop",year:2015,price:"$30",dur:"48 MENIT",vinyl:"#201a16",label:"#d8c8b0",spine:"#5c4a38",bg:["#7a6248","#2a2018","#b09468"],tracks:[["Hello","YQHsXMglC9A"],["Send My Love (To Your New Lover)","fk4BbF7B29w"],["I Miss You","BFC1RrjO1G8"],["When We Were Young","DDWKuo3gXMQ"],["Remedy","bov6tmi9I2g"],["Water Under the Bridge","KllP4GY6q7I"],["River Lea","vciRWLRWCbQ"],["Love in the Dark","oytOOA9sOiE"],["Million Years Ago","_3xmGtFGfws"],["All I Ask","sonzlE32YVg"],["Sweetest Devotion","TyAoW20UKGU"]]},
+ {artist:"Tame Impala",title:"Currents",genre:"Psychedelic",year:2015,price:"$32",dur:"51 MENIT",vinyl:"#3a1c5c",label:"#c9a0e8",spine:"#5c2c8c",bg:["#6e3aa8","#241040","#e07a3a"],tracks:[["Let It Happen","pFptt7Cargc"],["Nangs","c3yEjD_oijw"],["The Moment","3Qpf9pAkUeI"],["Yes I'm Changing","D_cMCvudZBs"],["Eventually","GHe8kKO8uds"],["Gossip","NF0_IUZIUxs"],["The Less I Know the Better","2SUwOgmvzK4"],["Past Life","4kZ2W5f-H3k"],["Disciples","NTfYYRGTB3g"],["'Cause I'm a Man","hefh9dFnChY"],["Reality in Motion","hQN3RH_xWJg"],["Love/Paranoia","eI2c-Nrgsko"],["New Person, Same Old Mistakes","_9bw_VtMUGA"]]}
 ];
 const $=id=>document.getElementById(id);
 let ai=0,ti=0,bag=0,played=new Set(),player=null,ready=false,playing=false,rate=1,pitch=0,seeking=false;
@@ -214,7 +240,7 @@ function render(){
  $("bg").style.background=`radial-gradient(55% 55% at 22% 30%,${a.bg[0]},transparent 70%),radial-gradient(50% 60% at 82% 22%,${a.bg[2]},transparent 70%),radial-gradient(70% 70% at 55% 95%,${a.bg[1]},transparent 75%),${a.bg[1]}`;
  const cover=$("cover");cover.style.opacity=0;
  const img=new Image();img.onload=()=>{cover.src=img.src;cover.style.opacity=1};
- img.src=`https://i.ytimg.com/vi/${a.tracks[0][1]}/hqdefault.jpg`;
+ img.src=`https://i.ytimg.com/vi/${(a.tracks.find(t=>t[1])||a.tracks[0])[1]}/hqdefault.jpg`;
  cover.alt=`Sampul ${a.title} — ${a.artist}`;$("sleeveText").textContent=a.artist+" — "+a.title;
  const v=$("vinyl");v.style.background=`radial-gradient(circle,${a.vinyl} 58%,#000 130%)`;
  $("vLabel").style.background=a.label;$("vLabel").textContent=a.artist.toUpperCase();
@@ -224,12 +250,16 @@ function render(){
  $("yearNum").textContent=a.year;
  [...rail.children].forEach((el,i)=>el.classList.toggle("on",i===ai));
  $("tracks").innerHTML="";
+ $("trackHead").textContent=`DAFTAR LAGU LENGKAP · ${a.tracks.length} LAGU — KETUK BUAT PUTAR`;
  a.tracks.forEach((t,i)=>{
   const b=document.createElement("button");b.className="track"+(i===ti?" on":"");
-  b.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")}</span><span>${t[0]}</span><span class="eq"><i></i><i></i><i></i></span>`;
-  b.onclick=()=>select(ai,i,true);
+  if(!t[1]){b.disabled=true;b.title="Belum ada video resmi di YouTube";
+   b.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")}</span><span>${t[0]}</span><span class="yt">YT —</span>`;}
+  else{b.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")}</span><span>${t[0]}</span><span class="eq"><i></i><i></i><i></i></span>`;
+   b.onclick=()=>select(ai,i,true);}
   $("tracks").appendChild(b);
  });
+ const onEl=$("tracks").children[ti];if(onEl)onEl.scrollIntoView({block:"nearest"});
  $("nowIdx").textContent=`${ti+1} / ${a.tracks.length} —`;
  $("nowTitle").textContent=a.tracks[ti][0];
  document.title=`PUTAR — ${a.title} · ${a.artist}`;
@@ -257,8 +287,8 @@ function setPlayingUI(on){
  $("arm").classList.toggle("on",on);
 }
 $("play").onclick=()=>{if(!ready){toast("Pemutar YouTube lagi dimuat…");return}playing?player.pauseVideo():player.playVideo()};
-$("prevT").onclick=()=>select(ai,(ti-1+ALBUMS[ai].tracks.length)%ALBUMS[ai].tracks.length,true);
-$("nextT").onclick=()=>select(ai,(ti+1)%ALBUMS[ai].tracks.length,true);
+$("prevT").onclick=()=>{let n=ti;do{n=(n-1+ALBUMS[ai].tracks.length)%ALBUMS[ai].tracks.length}while(!ALBUMS[ai].tracks[n][1]&&n!==ti);select(ai,n,true)};
+$("nextT").onclick=()=>{let n=ti;do{n=(n+1)%ALBUMS[ai].tracks.length}while(!ALBUMS[ai].tracks[n][1]&&n!==ti);select(ai,n,true)};
 $("addBag").onclick=()=>{bag++;$("bagCount").textContent=bag;toast(`${ALBUMS[ai].title} masuk tas (${bag}) — disimpan 3 hari`)};
 $("tabBag").onclick=()=>toast(bag?`Tas lu isi ${bag} piringan, disimpan 3 hari`:"Tas masih kosong, pilih dari rak dulu");
 $("tabShelf").onclick=()=>rail.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -305,5 +335,6 @@ window.onYouTubeIframeAPIReady=()=>{
 render();
 const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);
 </script>
+<!-- putar-v2-album-lengkap -->
 </body>
 </html>
