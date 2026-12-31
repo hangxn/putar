@@ -49,3 +49,20 @@ bantuan shortcut (?), tas, cari album, keyboard (spasi, ← →, S, R, L).
 Buku album jadi rak horizontal di bawah di desktop + mobile.
 Pemutar: tombol bulat ala referensi Farhan, slider seek + sisa waktu,
 volume, RPM 33⅓/45 + pitch (playbackRate asli).
+
+## v9 — Audio-first + aplikasi (PWA)
+
+- **Gak ada video gede**: sampul album yang dominan, YouTube jadi
+  mini-player kecil kelihatan di pojok (sesuai kebijakan API YouTube,
+  tidak disembunyikan), tombol ⛶ VIDEO / 🎧 AUDIO buat ganti ukuran.
+- **Antrean 次**: ketuk ＋ di lagu, urut naik/turun, hapus, kosongkan;
+  antrean jalan duluan. Tersimpan di perangkat.
+- **Media Session**: kontrol + metadata di lockscreen/notifikasi.
+- **Native app feel**: bottom nav (Rak/Putar/Antrean/Lirik/Favorit),
+  ripple + squash tiap tombol, swipe sampul = ganti album,
+  swipe pemutar = ganti lagu, safe-area notch.
+- **Install jadi aplikasi**: manifest + ikon maskable + shortcut
+  (Terkenal / Full ★ / Favorit), tombol 📲 INSTALL APLIKASI,
+  standalone, tema splash krem/kuning, offline shell + halaman offline,
+  toast kalau ada versi baru. Service worker cuma cache shell + API JSON,
+  tidak meng-cache audio/video.
