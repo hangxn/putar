@@ -181,8 +181,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;bord
  header{gap:7px;padding:10px 12px 6px}
  .logo{font-size:18px;padding:4px 10px 4px 6px}.logo .disc{width:24px;height:24px}
  .tag,.booth{display:none}
- #search{width:92px;padding:8px 10px;font-size:12px}
- .pill button{padding:8px 9px;font-size:11px}
+ #search{width:58px;padding:8px 6px;font-size:11px}
+ #tabShelf{display:none}
+ .pill button{padding:8px 5px;font-size:9px}
  main{display:flex;flex-direction:column;gap:8px;padding:2px 12px 8px;min-height:0;overflow:hidden}
  #stage{order:1;flex:none;gap:8px}
  #deck{width:min(29dvh,72vw)}
@@ -237,7 +238,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;bord
   <div class="spacer"></div>
   <input id="search" type="search" placeholder="Cari album / artis" aria-label="Cari album">
   <nav class="pill" aria-label="Navigasi">
-   <button class="on" id="tabShelf">RAK</button>
+   <button class="on" id="tabFull">FULL ★</button>
+   <button id="tabFamous">TERKENAL</button>
+   <button id="tabShelf">RAK</button>
    <button id="tabBag">TAS <span id="bagCount">0</span></button>
   </nav>
   <div class="booth"><b>●</b> BOOTH 1 | BEBAS<br>BOGOR, ID</div>
@@ -274,8 +277,8 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;bord
    </div>
    <div class="card"><h2><span id="trackHead">DAFTAR LAGU</span><button id="favToggle" aria-pressed="false">♥ FAVORIT</button></h2><div id="tracks"></div></div>
    <div class="card" id="playerCard">
-    <h2>PEMUTAR — PRATINJAU 30 DETIK TANPA IKLAN ★</h2>
-    <div id="audioWrap"><img id="playerArt" alt="Sampul album yang diputar"><span class="pvBadge">30 DETIK · TANPA IKLAN</span><span class="eqBig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <h2 id="playerHead">PEMUTAR — FULL BEBAS LISENSI ★</h2>
+    <div id="audioWrap"><img id="playerArt" alt="Sampul album yang diputar"><span class="pvBadge" id="pvBadge">FULL · BEBAS LISENSI</span><span class="eqBig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
     <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
     <div class="now"><small id="nowIdx"></small> <span id="nowTitle"></span></div>
     <div id="viz" aria-hidden="true"></div>
@@ -334,7 +337,7 @@ const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let ai=0,ti=0,bag=0,played=new Set(),songsPlayed=0,playing=false,rate=1,pitch=0,seeking=false;
 const audio=$("audio");audio.preservesPitch=false;audio.mozPreservesPitch=false;audio.webkitPreservesPitch=false;
-let shuffle=false,repeatMode=0,favOnly=false,sleepMin=0,sleepTimer=null;
+let shuffle=false,repeatMode=0,favOnly=false,sleepMin=0,sleepTimer=null,mode="full";
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=new Set(store.get("putarFavs",[]));
 let stars=store.get("putarStars",{});
@@ -374,20 +377,39 @@ function roll(el,to,fmtFn){
  const from=parseFloat(el.dataset.v||"0");el.dataset.v=to;
  if(RM||from===to){el.textContent=fmtFn?fmtFn(to):to;return}
  const t0=performance.now();
- (function step(t){const p=Math.min(1,(t-t0)/450),e=1-Math.pow(1-p,3),v=Math.round(from+(to-from)*e);
+ (function step(t){if(parseFloat(el.dataset.v)!==to)return;const p=Math.min(1,(t-t0)/450),e=1-Math.pow(1-p,3),v=Math.round(from+(to-from)*e);
   el.textContent=fmtFn?fmtFn(v):v;if(p<1)requestAnimationFrame(step)})(t0);
 }
 function stats(){
  $("session").textContent=`Sesi ini ${played.size} piringan · ${songsPlayed} lagu · ♥ ${favs.size}`;
 }
-ALBUMS.forEach((a,i)=>{
+function addSpine(a,i){
  const b=document.createElement("button");
  b.className="spine";b.style.background=a.spine;{const c=a.spine.replace("#","");const lum=(.299*parseInt(c.slice(0,2),16)+.587*parseInt(c.slice(2,4),16)+.114*parseInt(c.slice(4,6),16));if(lum<110)b.style.color="#fff"}
  b.textContent=`${a.artist} — ${a.title}`;b.title=`${a.artist} · ${a.title} (${a.year})`;
  b.setAttribute("aria-label",`Pilih album ${a.title} oleh ${a.artist}`);
  b.onclick=()=>{sharedCover(b);sfxAt("ズバッ!",b);select(i,0,true)};
  rail.appendChild(b);
-});
+}
+ALBUMS.forEach(addSpine);
+function modeAlbums(){return ALBUMS.map((a,i)=>i).filter(i=>mode==="full"?ALBUMS[i].full:!ALBUMS[i].full)}
+function applyModeFilter(){
+ const q=$("search").value.trim().toLowerCase();
+ ALBUMS.forEach((a,i)=>{const inMode=mode==="full"?!!a.full:!a.full;
+  const hit=!q||(a.artist+" "+a.title+" "+a.genre).toLowerCase().includes(q);
+  if(rail.children[i])rail.children[i].classList.toggle("hide",!(inMode&&hit))});
+ $("tabFull").classList.toggle("on",mode==="full");
+ $("tabFamous").classList.toggle("on",mode==="famous");
+}
+function setMode(m,autoplay){
+ mode=m;applyModeFilter();
+ const list=modeAlbums();
+ if(list.length&&!list.includes(ai))select(list[0],0,autoplay);
+ else render();
+ toast(m==="full"?"FULL BEBAS LISENSI ★ lagu utuh dari API Musik hangxn":"Album terkenal — pratinjau resmi 30 detik");
+}
+$("tabFull").onclick=()=>setMode("full",playing);
+$("tabFamous").onclick=()=>setMode("famous",playing);
 /* shared element: sampul terbang dari spine ke sleeve */
 function sharedCover(fromEl){
  if(RM)return;
@@ -420,11 +442,13 @@ function render(){
  cover.alt=`Sampul ${a.title} — ${a.artist}`;$("sleeveText").textContent=a.artist+" — "+a.title;
  const v=$("vinyl");v.style.background=`radial-gradient(circle,${a.vinyl} 58%,#000 135%)`;
  $("vLabel").style.background=a.label;$("vLabel").textContent=a.artist.toUpperCase();
- $("meta").textContent=`${a.artist} · ${a.genre} · ${a.year}`;
+ $("meta").textContent=`${a.artist} · ${a.genre} · ${a.year}`+(a.full?` · ${a.license}`:"");
+ $("playerHead").textContent=a.full?"PEMUTAR — FULL BEBAS LISENSI ★":"PEMUTAR — PRATINJAU 30 DETIK TANPA IKLAN ★";
+ $("pvBadge").textContent=a.full?"FULL · "+a.license:"30 DETIK · TANPA IKLAN";
  $("title").textContent=a.title;
  $("durBadge").textContent=a.dur;
- const priceNum=parseInt(a.price.replace(/\D/g,""))||0;
- roll($("price"),priceNum,v=>"$"+v);
+ if(a.full){$("price").dataset.v=0;$("price").textContent="GRATIS ★"}
+ else{const priceNum=parseInt(a.price.replace(/\D/g,""))||0;roll($("price"),priceNum,v=>"$"+v)}
  $("yearNum").textContent=a.year;
  [...rail.children].forEach((el,i)=>el.classList.toggle("on",i===ai));
  renderStars();renderTracks();renderHistory();updateLike();
@@ -444,7 +468,7 @@ function renderTracks(){
   const row=document.createElement("div");row.style.display="flex";row.style.alignItems="center";
   const b=document.createElement("button");b.className="track"+(i===ti?" on":"");
   b.style.animationDelay=(shown*40)+"ms";
-  b.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")}</span><span class="tname">${t[0]}</span><span class="pv">30D</span><span class="eq"><i></i><i></i><i></i></span>`;
+  b.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")}</span><span class="tname">${t[0]}</span><span class="pv">${a.full?fmt(t[2]):"30D"}</span><span class="eq"><i></i><i></i><i></i></span>`;
   b.onclick=()=>select(ai,i,true);
   const fb=document.createElement("button");fb.className="favBtn"+(isFav?" on":"");fb.textContent="♥";
   fb.setAttribute("aria-label",(isFav?"Hapus favorit ":"Jadikan favorit ")+t[0]);fb.setAttribute("aria-pressed",isFav);
@@ -589,7 +613,7 @@ $("search").addEventListener("input",e=>{
  const q=e.target.value.trim().toLowerCase();
  const before=[...rail.children].map(el=>el.getBoundingClientRect());
  let first=-1;
- ALBUMS.forEach((a,i)=>{const hit=!q||(a.artist+" "+a.title+" "+a.genre).toLowerCase().includes(q);rail.children[i].classList.toggle("hide",!hit);if(hit&&first<0)first=i});
+ ALBUMS.forEach((a,i)=>{const inMode=mode==="full"?!!a.full:!a.full;const hit=inMode&&(!q||(a.artist+" "+a.title+" "+a.genre).toLowerCase().includes(q));rail.children[i].classList.toggle("hide",!hit);if(hit&&first<0)first=i});
  if(!RM)[...rail.children].forEach((el,i)=>{
   if(el.classList.contains("hide"))return;
   const now=el.getBoundingClientRect(),dx=before[i].left-now.left;
@@ -618,8 +642,7 @@ $("seek").addEventListener("change",e=>{
 document.addEventListener("keydown",e=>{
  if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
  if(e.code==="Space"){e.preventDefault();$("play").click()}
- else if(e.key==="ArrowRight")select(ai+1,0,playing);
- else if(e.key==="ArrowLeft")select(ai-1,0,playing);
+ else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const list=modeAlbums();const pos=Math.max(0,list.indexOf(ai));const d=e.key==="ArrowRight"?1:-1;select(list[(pos+d+list.length)%list.length],0,playing)}
  else if(e.key==="?"||e.key==="/")$("helpOverlay").classList.contains("open")?closeHelp():openHelp();
  else if(e.key==="Escape"&&$("helpOverlay").classList.contains("open"))closeHelp();
  else if(e.key.toLowerCase()==="s")$("shuffleBtn").click();
@@ -716,7 +739,20 @@ if(Number.isInteger(pAlbum)&&ALBUMS[pAlbum]){ai=pAlbum;if(Number.isInteger(pTrac
 played.add(ai);
 render();
 loadTrack(false);
+/* ===== API Musik hangxn: katalog FULL bebas lisensi ===== */
+fetch("api/albums.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{
+ data.albums.forEach(fa=>{
+  const a={artist:fa.artist,title:fa.title,genre:fa.genre,year:fa.year,price:"GRATIS",
+   dur:Math.round(fa.durationSec/60)+" MENIT",vinyl:fa.vinyl,label:fa.label,spine:fa.spine,
+   bg:[fa.label,"#141414",fa.spine],cover:fa.cover,full:true,license:fa.license,licenseUrl:fa.licenseUrl,
+   tracks:fa.tracks.map(t=>[t.title,t.streamUrl,t.durationSec])};
+  ALBUMS.push(a);addSpine(a,ALBUMS.length-1);
+ });
+ const hasParam=Number.isInteger(pAlbum)&&ALBUMS[pAlbum];
+ if(hasParam){mode=ALBUMS[ai].full?"full":"famous";applyModeFilter();render()}
+ else setMode("full",false);
+}).catch(()=>{mode="famous";applyModeFilter();toast("API Musik gagal dimuat, mode album terkenal aja")});
 </script>
-<!-- putar-v6-tanpa-yt-pratinjau-lirik -->
+<!-- putar-v7-api-musik-hangxn-full-bebas-lisensi -->
 </body>
 </html>

@@ -1,0 +1,509 @@
+{
+ "schema": "hangxn-music/1",
+ "items": [
+  {
+   "type": "album",
+   "id": "layers-broke-for-free",
+   "title": "Layers",
+   "artist": "Broke For Free",
+   "genre": "Electronic / Chill"
+  },
+  {
+   "type": "album",
+   "id": "i-dont-know-what-im-doing",
+   "title": "I Don't Know What I'm Doing (mariteaux Remaster)",
+   "artist": "Brad Sucks",
+   "genre": "Indie Rock"
+  },
+  {
+   "type": "album",
+   "id": "jazz-sampler",
+   "title": "Jazz Sampler",
+   "artist": "Kevin MacLeod",
+   "genre": "Jazz"
+  },
+  {
+   "type": "album",
+   "id": "classical-sampler",
+   "title": "Classical Sampler",
+   "artist": "Kevin MacLeod",
+   "genre": "Klasik"
+  },
+  {
+   "type": "album",
+   "id": "josh-woodward-selection",
+   "title": "Josh Woodward Selection",
+   "artist": "Josh Woodward",
+   "genre": "Folk / Akustik"
+  },
+  {
+   "type": "album",
+   "id": "something-ep",
+   "title": "Something EP",
+   "artist": "Broke For Free",
+   "genre": "Electronic"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-01",
+   "albumId": "layers-broke-for-free",
+   "title": "As Colourful As Ever",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-02",
+   "albumId": "layers-broke-for-free",
+   "title": "Knock Knock",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-03",
+   "albumId": "layers-broke-for-free",
+   "title": "Only Knows",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-04",
+   "albumId": "layers-broke-for-free",
+   "title": "If",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-05",
+   "albumId": "layers-broke-for-free",
+   "title": "Note Drop",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-06",
+   "albumId": "layers-broke-for-free",
+   "title": "Murmur",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-07",
+   "albumId": "layers-broke-for-free",
+   "title": "Broke For Free - Layers - 07 Spellbound",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-08",
+   "albumId": "layers-broke-for-free",
+   "title": "Broke For Free - Layers - 08 The Collector",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-09",
+   "albumId": "layers-broke-for-free",
+   "title": "Broke For Free - Layers - 09 Quit Bitching",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "layers-broke-for-free-10",
+   "albumId": "layers-broke-for-free",
+   "title": "Broke For Free - Layers - 10 A Year",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-01",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Making Me Nervous",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-02",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Look and Feel Years Younger",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-03",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Fixing My Brain",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-04",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Bad Attraction",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-05",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Sick as a Dog",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-06",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Borderline",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-07",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "I Think I Started a Trend",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-08",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Never Get Out",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-09",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Overreacting",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-10",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Dirtbag",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-11",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Time to Take Out the Trash",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-12",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Work Out Fine",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "i-dont-know-what-im-doing-13",
+   "albumId": "i-dont-know-what-im-doing",
+   "title": "Dirtbag (Arpless Mix)",
+   "artist": "Brad Sucks"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-01",
+   "albumId": "jazz-sampler",
+   "title": "Acid Trumpet",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-02",
+   "albumId": "jazz-sampler",
+   "title": "AcidJazz",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-03",
+   "albumId": "jazz-sampler",
+   "title": "As I Figure",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-04",
+   "albumId": "jazz-sampler",
+   "title": "Backed Vibes Clean",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-05",
+   "albumId": "jazz-sampler",
+   "title": "Dances and Dames",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-06",
+   "albumId": "jazz-sampler",
+   "title": "Faster Does It",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-07",
+   "albumId": "jazz-sampler",
+   "title": "I Knew a Guy",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-08",
+   "albumId": "jazz-sampler",
+   "title": "Night on the Docks - Sax",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-09",
+   "albumId": "jazz-sampler",
+   "title": "Off to Osaka",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "jazz-sampler-10",
+   "albumId": "jazz-sampler",
+   "title": "Vibe Ace",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-01",
+   "albumId": "classical-sampler",
+   "title": "Also Sprach Zarathustra",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-02",
+   "albumId": "classical-sampler",
+   "title": "Amazing Grace 2011",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-03",
+   "albumId": "classical-sampler",
+   "title": "Brandenburg Concerto No4-1 BWV1049",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-04",
+   "albumId": "classical-sampler",
+   "title": "Canon in D Major",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-05",
+   "albumId": "classical-sampler",
+   "title": "Dance of the Sugar Plum Fairy",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-06",
+   "albumId": "classical-sampler",
+   "title": "Danse Macabre",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-07",
+   "albumId": "classical-sampler",
+   "title": "Funeral March for Brass",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-08",
+   "albumId": "classical-sampler",
+   "title": "Ghost Dance",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-09",
+   "albumId": "classical-sampler",
+   "title": "Gymnopedie No 1",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-10",
+   "albumId": "classical-sampler",
+   "title": "Prelude in C - BWV 846",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-11",
+   "albumId": "classical-sampler",
+   "title": "Relent",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-12",
+   "albumId": "classical-sampler",
+   "title": "Sinfonia Number 5",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-13",
+   "albumId": "classical-sampler",
+   "title": "Song of the Volga Boatmen",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "classical-sampler-14",
+   "albumId": "classical-sampler",
+   "title": "Sugar Plum Dark Mix",
+   "artist": "Kevin MacLeod"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-01",
+   "albumId": "josh-woodward-selection",
+   "title": "Cherubs",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-02",
+   "albumId": "josh-woodward-selection",
+   "title": "Pompeii",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-03",
+   "albumId": "josh-woodward-selection",
+   "title": "20 20",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-04",
+   "albumId": "josh-woodward-selection",
+   "title": "Private Hurricane",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-05",
+   "albumId": "josh-woodward-selection",
+   "title": "Once Tomorrow",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-06",
+   "albumId": "josh-woodward-selection",
+   "title": "06 - Josh Woodward - The Simple Life - 02 - Go",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-07",
+   "albumId": "josh-woodward-selection",
+   "title": "07 - Josh Woodward - The Simple Life - 03 - Saturday",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-08",
+   "albumId": "josh-woodward-selection",
+   "title": "08 - Josh Woodward - The Simple Life - 08 - Morning Blue",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-09",
+   "albumId": "josh-woodward-selection",
+   "title": "09 - Josh Woodward - The Simple Life - 17 - Shadows in the Moonlight",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-10",
+   "albumId": "josh-woodward-selection",
+   "title": "10 - Josh Woodward - The Simple Life - 19 - Memorized",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-11",
+   "albumId": "josh-woodward-selection",
+   "title": "11 - Josh Woodward - Not Quite Connected - 02 - Effortless",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-12",
+   "albumId": "josh-woodward-selection",
+   "title": "12 - Josh Woodward - Not Quite Connected - 05 - Symmetry and the Pocket of Angels",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-13",
+   "albumId": "josh-woodward-selection",
+   "title": "13 - Josh Woodward - Not Quite Connected - 11 - River Went Dry",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "josh-woodward-selection-14",
+   "albumId": "josh-woodward-selection",
+   "title": "Only Whispering",
+   "artist": "Josh Woodward"
+  },
+  {
+   "type": "track",
+   "id": "something-ep-01",
+   "albumId": "something-ep",
+   "title": "Something Jah",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "something-ep-02",
+   "albumId": "something-ep",
+   "title": "Something Old",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "something-ep-03",
+   "albumId": "something-ep",
+   "title": "Something Wobbly",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "something-ep-04",
+   "albumId": "something-ep",
+   "title": "Something Galactic",
+   "artist": "Broke For Free"
+  },
+  {
+   "type": "track",
+   "id": "something-ep-05",
+   "albumId": "something-ep",
+   "title": "Something Elated",
+   "artist": "Broke For Free"
+  }
+ ]
+}

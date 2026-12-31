@@ -1,0 +1,93 @@
+{
+ "schema": "hangxn-music/1",
+ "album": {
+  "id": "something-ep",
+  "title": "Something EP",
+  "artist": "Broke For Free",
+  "genre": "Electronic",
+  "year": 2011,
+  "cover": "https://archive.org/services/img/Something_EP-9563",
+  "trackCount": 5,
+  "durationSec": 1080,
+  "license": "CC BY-NC 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-nc/3.0/",
+  "source": "Internet Archive",
+  "sourceId": "Something_EP-9563",
+  "sourceUrl": "https://archive.org/details/Something_EP-9563",
+  "spine": "#ff8a3d",
+  "label": "#ffe3cc",
+  "vinyl": "#2f6bff",
+  "tracks": [
+   {
+    "id": "something-ep-01",
+    "albumId": "something-ep",
+    "no": 1,
+    "title": "Something Jah",
+    "artist": "Broke For Free",
+    "durationSec": 172,
+    "streamUrl": "https://archive.org/download/Something_EP-9563/Broke_For_Free_-_01_-_Something_Jah.mp3",
+    "license": "CC BY-NC 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc/3.0/",
+    "attribution": "Something Jah — Broke For Free (CC BY-NC 3.0) via Internet Archive",
+    "source": "Internet Archive",
+    "sourceId": "Something_EP-9563"
+   },
+   {
+    "id": "something-ep-02",
+    "albumId": "something-ep",
+    "no": 2,
+    "title": "Something Old",
+    "artist": "Broke For Free",
+    "durationSec": 179,
+    "streamUrl": "https://archive.org/download/Something_EP-9563/Broke_For_Free_-_02_-_Something_Old.mp3",
+    "license": "CC BY-NC 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc/3.0/",
+    "attribution": "Something Old — Broke For Free (CC BY-NC 3.0) via Internet Archive",
+    "source": "Internet Archive",
+    "sourceId": "Something_EP-9563"
+   },
+   {
+    "id": "something-ep-03",
+    "albumId": "something-ep",
+    "no": 3,
+    "title": "Something Wobbly",
+    "artist": "Broke For Free",
+    "durationSec": 225,
+    "streamUrl": "https://archive.org/download/Something_EP-9563/Broke_For_Free_-_03_-_Something_Wobbly.mp3",
+    "license": "CC BY-NC 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc/3.0/",
+    "attribution": "Something Wobbly — Broke For Free (CC BY-NC 3.0) via Internet Archive",
+    "source": "Internet Archive",
+    "sourceId": "Something_EP-9563"
+   },
+   {
+    "id": "something-ep-04",
+    "albumId": "something-ep",
+    "no": 4,
+    "title": "Something Galactic",
+    "artist": "Broke For Free",
+    "durationSec": 270,
+    "streamUrl": "https://archive.org/download/Something_EP-9563/Broke_For_Free_-_04_-_Something_Galactic.mp3",
+    "license": "CC BY-NC 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc/3.0/",
+    "attribution": "Something Galactic — Broke For Free (CC BY-NC 3.0) via Internet Archive",
+    "source": "Internet Archive",
+    "sourceId": "Something_EP-9563"
+   },
+   {
+    "id": "something-ep-05",
+    "albumId": "something-ep",
+    "no": 5,
+    "title": "Something Elated",
+    "artist": "Broke For Free",
+    "durationSec": 234,
+    "streamUrl": "https://archive.org/download/Something_EP-9563/Broke_For_Free_-_05_-_Something_Elated.mp3",
+    "license": "CC BY-NC 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-nc/3.0/",
+    "attribution": "Something Elated — Broke For Free (CC BY-NC 3.0) via Internet Archive",
+    "source": "Internet Archive",
+    "sourceId": "Something_EP-9563"
+   }
+  ]
+ }
+}

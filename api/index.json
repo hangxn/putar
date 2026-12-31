@@ -1,0 +1,20 @@
+{
+ "schema": "hangxn-music/1",
+ "name": "API Musik hangxn",
+ "version": "1.0.0",
+ "updatedAt": "2026-12-31T16:07:58.338149+00:00",
+ "description": "Katalog lagu full bebas lisensi (Creative Commons) buat PUTAR. Streaming dari Internet Archive, tanpa iklan.",
+ "baseUrl": "https://hangxn.github.io/putar/api/",
+ "endpoints": {
+  "index": "api/index.json",
+  "albums": "api/albums.json",
+  "tracks": "api/tracks.json",
+  "search": "api/search.json",
+  "album": "api/albums/{id}.json"
+ },
+ "counts": {
+  "albums": 6,
+  "tracks": 66
+ },
+ "licenseNote": "Tiap lagu bawa lisensi + atribusi sendiri. Hormati lisensinya."
+}
