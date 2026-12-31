@@ -35,7 +35,7 @@ header{display:flex;min-width:0;align-items:center;gap:14px;padding:calc(14px + 
 .tag{white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;background:#fff;border:var(--bd);padding:5px 10px;box-shadow:4px 4px 0 #141414;transform:rotate(1deg)}
 .spacer{flex:1;min-width:0}
 .pill{display:flex;border:var(--bd);background:#fff;box-shadow:4px 4px 0 #141414;overflow:hidden}
-.pill button{background:none;border:0;color:var(--ink);padding:9px 16px;font-weight:900;font-size:12px;letter-spacing:.12em;cursor:pointer;transition:background .2s,transform .15s var(--spring)}
+.pill button{min-height:40px;background:none;border:0;color:var(--ink);padding:9px 16px;font-weight:900;font-size:12px;letter-spacing:.12em;cursor:pointer;transition:background .2s,transform .15s var(--spring)}
 .pill button.on{background:var(--blue);color:#fff}
 .booth{font:800 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-align:right}
 .booth b{color:var(--green);text-shadow:1px 1px 0 #141414}
@@ -291,6 +291,56 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
  .spine .bookBand{height:12px;font-size:7.5px}
  header{padding:7px 12px 3px}
 }
+
+/* ===== v12 audit UI: native app polish ===== */
+#panel>*{flex:none}
+#albumHead{order:1}#playerCard{order:2}#tracksCard{order:3}#ytSearchCard{order:4}#lyricsCard{order:5}#queueCard{order:6}#histCard{order:7}
+.ytState{padding:7px 6px;font-size:12.5px;color:#555}
+.histEmpty,.lyrState{color:#555}.vizNote{color:#666}.lyrLine{color:#5f5f5f}.ytRes .ytArtist{color:#555}
+.star{padding:7px 6px;min-width:38px;min-height:40px}
+.favBtn{min-width:38px;min-height:40px}
+.queueBtn{min-width:36px;min-height:38px}
+.chip{padding:10px 12px;min-height:40px}
+#favToggle,#lyrToggle,#queueClear{padding:8px 12px!important;min-height:36px}
+.track{min-height:46px}
+.qItem button{min-width:36px;min-height:36px}
+.seg button{padding:10px 13px;min-height:40px}
+input[type=range].mini{height:36px}
+#seek{height:36px}
+.lyrTools button{min-height:36px;padding:8px 12px}
+#bottomNav button{min-height:48px;font-size:11px}
+.spine .bookLabel span{font-size:8px;max-height:80px;letter-spacing:0}
+.spine .bookLabel .blTitle{font-size:7.5px}
+#railEmpty{position:relative;margin-top:-118px;height:118px;display:grid;place-items:center;align-content:center;gap:8px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #141414;text-align:center;padding:0 16px}
+#railEmpty[hidden]{display:none}
+#railClear{background:var(--yellow);border:var(--bd);box-shadow:3px 3px 0 #141414;font-weight:900;padding:9px 14px;cursor:pointer;color:#141414}
+@media(min-width:901px){
+ #bottomNav{display:none}
+ #app{grid-template-rows:auto minmax(0,1fr) auto}
+ #rail{width:fit-content;max-width:100%;margin-inline:auto}
+ .shelfLabel{width:min(1140px,100%);margin-inline:auto}
+ .spine .bookThumb{width:34px;height:34px}
+}
+@media(max-width:900px){
+ header{gap:8px}
+ #search{display:none}
+ .logo{font-size:17px}
+ .pill{margin-left:auto}
+ .pill button{padding:10px 8px;font-size:10px;white-space:nowrap;letter-spacing:.06em}
+ #ytQuery{font-size:16px}
+ #audioWrap{aspect-ratio:16/7}
+ #yt{width:38%}
+ #toast{top:calc(72px + env(safe-area-inset-top));font-size:13px;padding:10px 16px}
+ .spine .bookLabel span{max-height:74px}
+}
+@media(max-width:900px) and (max-height:500px){
+ #bottomNav{display:none}
+ #app{grid-template-rows:auto minmax(0,1fr)}
+ header{padding-top:6px;padding-bottom:2px}
+ .logo{font-size:15px;padding:3px 9px 3px 5px}.logo .disc{width:20px;height:20px}
+ #deck{width:min(44dvh,36vw)}
+ #toast{top:54px}
+}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.18s!important;transition-property:opacity!important}
  #vinyl.spinning,.logo .disc{animation:none!important}
@@ -315,7 +365,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
   <div class="booth"><b>●</b> BOOTH 1 | BEBAS<br>BOGOR, ID</div>
  </header>
  <main>
-  <div id="shelfWrap"><div class="shelfLabel"><span>RAK BUKU ALBUM</span><span class="jp">本棚</span><span class="hint">GESER → · KETUK BUKUNYA</span></div><nav id="rail" aria-label="Rak album"></nav></div>
+  <div id="shelfWrap"><div class="shelfLabel"><span>RAK BUKU ALBUM</span><span class="jp">本棚</span><span class="hint">GESER → · KETUK BUKUNYA</span></div><nav id="rail" aria-label="Rak album"></nav><div id="railEmpty" hidden>Tidak ada album cocok. <button id="railClear" type="button">Bersihkan pencarian</button></div></div>
   <section id="stage" aria-label="Panggung dengar">
    <span class="burstDeco" style="top:2%;left:4%;font-size:22px;transform:rotate(-12deg)">キラッ!</span>
    <span class="burstDeco" style="bottom:6%;right:3%;font-size:19px;color:var(--red);transform:rotate(9deg)">ドン!</span>
@@ -334,7 +384,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
    <div id="year">RILIS <b id="yearNum"></b></div>
   </section>
   <aside id="panel">
-   <div>
+   <div id="albumHead">
     <span class="meta" id="meta"></span>
     <h1 id="title"></h1>
     <div class="badges">
@@ -348,7 +398,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
     <form id="ytSearchForm"><input id="ytQuery" type="search" placeholder="Judul lagu / artis… mis. Hindia Evaluasi" aria-label="Cari lagu di YouTube Music" autocomplete="off"><button id="ytSearchBtn" type="submit">CARI ▶</button></form>
     <div id="ytResults"><div class="ytState">Ketik lagu apa pun, hasil dari katalog YouTube Music<br>langsung bisa diputar di sini ★</div></div>
    </div>
-   <div class="card"><h2><span id="trackHead">DAFTAR LAGU</span><button id="favToggle" aria-pressed="false">♥ FAVORIT</button></h2><div id="tracks"></div></div>
+   <div class="card" id="tracksCard"><h2><span id="trackHead">DAFTAR LAGU</span><button id="favToggle" aria-pressed="false">♥ FAVORIT</button></h2><div id="tracks"></div></div>
    <div class="card" id="playerCard">
     <h2 id="playerHead">PEMUTAR AUDIO — VIDEO MINI ★</h2>
     <div id="audioWrap" class="ytMode"><div id="yt"></div><button id="videoToggle" aria-pressed="false">⛶ VIDEO</button><img id="playerArt" alt="Sampul album yang diputar"><span class="pvBadge" id="pvBadge">FULL · YOUTUBE</span><span class="eqBig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -382,7 +432,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
    <div class="card" id="lyricsCard"><h2>LIRIK カラオケ <button id="lyrToggle" aria-expanded="true">SEMBUNYIKAN</button></h2>
     <div id="lyricsBody"><div id="lyricsBox" aria-live="off"><div class="lyrState">Memuat lirik…</div></div>
     <div class="lyrTools"><span>GESER SINKRON:</span><button id="lyrBack" aria-label="Lirik mundur 5 detik">−5D</button><span id="lyrOff">+0D</span><button id="lyrFwd" aria-label="Lirik maju 5 detik">+5D</button><span style="color:#888">ketuk baris pas bunyi = sinkron</span></div></div></div>
-   <div class="card"><h2>TERAKHIR DIPUTAR</h2><div id="histList"></div></div>
+   <div class="card" id="histCard"><h2>TERAKHIR DIPUTAR</h2><div id="histList"></div></div>
   </aside>
  </main>
  <nav id="bottomNav" aria-label="Navigasi aplikasi">
@@ -504,6 +554,8 @@ function applyModeFilter(){
  ALBUMS.forEach((a,i)=>{const inMode=mode==="full"?!!a.full:!a.full;
   const hit=!q||(a.artist+" "+a.title+" "+a.genre).toLowerCase().includes(q);
   if(rail.children[i])rail.children[i].classList.toggle("hide",!(inMode&&hit))});
+ const anyVisible=ALBUMS.some((a,i)=>rail.children[i]&&!rail.children[i].classList.contains("hide"));
+ const re=$("railEmpty");if(re)re.hidden=anyVisible;
  $("tabFull").classList.toggle("on",mode==="full");
  $("tabFamous").classList.toggle("on",mode==="famous");
 }
@@ -514,6 +566,7 @@ function setMode(m,autoplay){
  else render();
  toast(m==="full"?"FULL BEBAS LISENSI ★ lagu utuh dari API Musik hangxn":"▶ YOUTUBE — lagu full album terkenal (iklan bisa muncul)");
 }
+$("railClear").onclick=()=>{$("search").value="";applyModeFilter()};
 $("tabFull").onclick=()=>setMode("full",playing);
 $("tabFamous").onclick=()=>setMode("famous",playing);
 /* shared element: sampul terbang dari spine ke sleeve */
@@ -586,7 +639,7 @@ function renderTracks(){
   row.appendChild(b);row.appendChild(qb);row.appendChild(fb);box.appendChild(row);
  });
  if(favOnly&&!shown)box.innerHTML='<div class="histEmpty">Belum ada favorit di album ini. Ketuk ♥ di lagu buat nambah.</div>';
- const onEl=box.querySelector(".track.on");if(onEl)onEl.scrollIntoView({block:"nearest"});
+ const onEl=box.querySelector(".track.on");if(onEl)box.scrollTop=Math.max(0,onEl.offsetTop-box.clientHeight/2+onEl.offsetHeight/2);
 }
 function toggleFav(a,t,el){
  const k=favKey(a,t);
@@ -673,8 +726,8 @@ $("videoToggle").onclick=()=>{
 function navGo(name,btn){
  [...$("bottomNav").children].forEach(b=>b.classList.toggle("on",b===btn));
  const panel=$("panel");
- const scrollToEl=el=>{if(el)el.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})};
- if(name==="rak"){rail.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});const on=rail.querySelector(".spine.on");if(on)on.scrollIntoView({behavior:RM?"auto":"smooth",inline:"center",block:"nearest"})}
+ const scrollToEl=el=>{if(el)panel.scrollTo({top:Math.max(0,el.offsetTop-panel.offsetTop-4),behavior:RM?"auto":"smooth"})};
+ if(name==="rak"){const on=rail.querySelector(".spine.on");if(on)rail.scrollTo({left:Math.max(0,on.offsetLeft-rail.clientWidth/2+on.offsetWidth/2),behavior:RM?"auto":"smooth"})}
  else if(name==="putar")scrollToEl($("playerCard"));
  else if(name==="antrean")scrollToEl($("queueCard"));
  else if(name==="lirik"){setLyrOpen(true);scrollToEl($("lyricsCard"))}
@@ -823,7 +876,7 @@ $("addBag").onclick=e=>{
  toast(`${ALBUMS[ai].title} masuk tas (${bag}) — disimpan 3 hari`);
 };
 $("tabBag").onclick=()=>toast(bag?`Tas lu isi ${bag} piringan, disimpan 3 hari`:"Tas masih kosong, pilih dari rak dulu");
-$("tabShelf").onclick=()=>rail.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});
+$("tabShelf").onclick=()=>{const on=rail.querySelector(".spine.on");if(on)rail.scrollTo({left:Math.max(0,on.offsetLeft-rail.clientWidth/2+on.offsetWidth/2),behavior:RM?"auto":"smooth"})};
 $("favToggle").onclick=()=>{
  favOnly=!favOnly;
  $("favToggle").classList.toggle("on",favOnly);$("favToggle").setAttribute("aria-pressed",favOnly);
@@ -880,6 +933,7 @@ $("search").addEventListener("input",e=>{
  const before=[...rail.children].map(el=>el.getBoundingClientRect());
  let first=-1;
  ALBUMS.forEach((a,i)=>{const inMode=mode==="full"?!!a.full:!a.full;const hit=inMode&&(!q||(a.artist+" "+a.title+" "+a.genre).toLowerCase().includes(q));rail.children[i].classList.toggle("hide",!hit);if(hit&&first<0)first=i});
+ const re2=$("railEmpty");if(re2)re2.hidden=first>=0;
  if(!RM)[...rail.children].forEach((el,i)=>{
   if(el.classList.contains("hide"))return;
   const now=el.getBoundingClientRect(),dx=before[i].left-now.left;
@@ -990,7 +1044,7 @@ function syncLyrics(cur,force){
  lyrActive=idx;
  const box=$("lyricsBox");
  [...box.children].forEach((el,i)=>el.classList.toggle("on",i===idx));
- if(idx>=0&&box.children[idx])box.children[idx].scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});
+ if(idx>=0&&box.children[idx])box.scrollTo({top:Math.max(0,box.children[idx].offsetTop-box.clientHeight/2+24),behavior:RM?"auto":"smooth"});
 }
 function setLyrOpen(open){
  lyrOpen=open;
@@ -1087,7 +1141,7 @@ function playYTResult(i,el){
  if(el)sfxAt("ドン!",el);
  select(searchAlbumIdx,i,true);
  [...$("ytResults").querySelectorAll(".ytRes")].forEach((x,j)=>x.classList.toggle("on",j===i));
- $("playerCard").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+ const pc=$("playerCard"),pn=$("panel");pn.scrollTo({top:Math.max(0,pc.offsetTop-pn.offsetTop-4),behavior:RM?"auto":"smooth"});
 }
 $("ytSearchForm").addEventListener("submit",async e=>{
  e.preventDefault();
@@ -1135,5 +1189,6 @@ fetch("api/albums.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.js
 <!-- putar-v9-audio-first-antrean-pwa-native -->
 <!-- putar-v10-cari-ytmusic-rak-buku-3d -->
 <!-- putar-v11-buku-bener-audit-bug -->
+<!-- putar-v12-audit-ui-native -->
 </body>
 </html>
