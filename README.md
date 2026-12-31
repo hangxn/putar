@@ -6,6 +6,18 @@ spring/stagger/shared-element motion.
 
 Live: https://hangxn.github.io/putar/
 
+## Cari di YouTube Music
+
+Kotak **🔎 CARI DI YOUTUBE MUSIC**: ketik judul/artis apa pun, hasil katalog
+YouTube Music muncul (judul, artis, durasi, thumbnail), ketuk buat putar full
+di mini-player, ＋ buat antrean, ♥ favorit, lirik dicoba dari LRCLIB.
+Pencarian lewat instance publik Piped/Invidious (multi-instance fallback,
+tanpa API key/akun); instance publik bisa tumbang sewaktu-waktu, kalau semua
+gagal ada link cadangan ke music.youtube.com.
+
+Rak album bawah = rak buku 3D: spine buku perspektif tilt ikut pointer,
+halaman kertas di sisi, papan kayu, buku terpilih naik + miring, scroll-snap.
+
 ## Dua katalog
 
 - **▶ YOUTUBE** (default): 10 album ikonik, 119 lagu **full** dari video

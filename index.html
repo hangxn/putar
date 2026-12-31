@@ -42,11 +42,17 @@ header{display:flex;min-width:0;align-items:center;gap:14px;padding:calc(14px + 
 #search{background:#fff;border:var(--bd);box-shadow:4px 4px 0 #141414;color:var(--ink);padding:9px 13px;font-weight:700;font-size:13px;width:175px;outline:none;transition:transform .2s var(--spring)}
 #search:focus{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:minmax(0,1fr) auto;gap:10px 24px;padding:4px 20px 8px;min-height:0}
-#rail{grid-column:1/-1;grid-row:2;display:flex;min-width:0;gap:8px;align-items:stretch;justify-content:center;height:112px;overflow-x:auto;overflow-y:hidden;padding:10px 4px 8px;scrollbar-width:none}
+#rail{grid-column:1/-1;grid-row:2;display:flex;min-width:0;gap:7px;align-items:flex-end;justify-content:center;height:132px;overflow-x:auto;overflow-y:hidden;padding:16px 14px 14px;scrollbar-width:none;perspective:900px;perspective-origin:50% 0;scroll-snap-type:x proximity;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 34%),repeating-linear-gradient(92deg,#8a5a33 0 46px,#7c4f2b 46px 50px,#96683d 50px 96px),linear-gradient(180deg,#a06a3c,#6e4525);border:4px solid #141414;box-shadow:6px 6px 0 #141414,inset 0 -14px 0 #54331a,inset 0 -18px 0 rgba(255,220,170,.35),inset 0 10px 18px rgba(0,0,0,.45);position:relative}
+#rail::before{content:"";position:sticky;left:0;flex:0 0 0;align-self:stretch;box-shadow:-14px 0 18px rgba(0,0,0,.5);z-index:2;pointer-events:none}
+#rail::after{content:"RAK BUKU ALBUM 本棚";position:absolute;top:3px;right:12px;font:900 9px ui-monospace,monospace;letter-spacing:.24em;color:rgba(255,240,210,.85);text-shadow:1px 1px 0 #141414;pointer-events:none}
 #rail::-webkit-scrollbar{display:none}
-.spine{flex:1 1 56px;max-width:104px;min-width:44px;border:var(--bd);box-shadow:4px 4px 0 #141414;cursor:pointer;position:relative;color:#141414;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;padding:12px 0;font-weight:900;font-size:11px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase;transition:transform .35s var(--spring),box-shadow .2s;overflow:hidden;text-align:center}
-.spine:hover,.spine:focus-visible{transform:rotate(180deg) translateY(10px);box-shadow:6px 2px 0 #141414}
-.spine.on{transform:rotate(180deg) translateY(14px);box-shadow:6px 0 0 #141414;outline:3px solid #fff;outline-offset:-7px}
+".spine{flex:1 1 56px;flex-shrink:0;max-width:104px;min-width:44px;height:104px;border:3px solid #141414;cursor:pointer;position:relative;color:#fff;display:flex;align-items:center;justify-content:center;padding:14px 3px;font-weight:900;font-size:11px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase;text-align:center;scroll-snap-align:center;transform-origin:50% 100%;transform:rotateY(-14deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .5s var(--spring),box-shadow .3s,filter .3s;background-color:var(--spine,#333);background-image:linear-gradient(90deg,rgba(0,0,0,.6),rgba(255,255,255,.18) 18%,rgba(0,0,0,.28) 45%,rgba(0,0,0,.62) 92%),linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),var(--coverImg,none);background-size:100% 100%,100% 100%,cover;background-position:center;text-shadow:1px 1px 0 #141414,-1px 0 0 rgba(0,0,0,.6);box-shadow:inset 5px 0 7px rgba(255,255,255,.25),inset -7px 0 9px rgba(0,0,0,.55),7px 3px 8px rgba(0,0,0,.5)}
+.spine::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:5px;background:repeating-linear-gradient(180deg,#fff8e6 0 2px,#d9c9a3 2px 3px);border-right:1.5px solid rgba(0,0,0,.55);opacity:.9;pointer-events:none}
+.spine::after{content:"";position:absolute;left:8px;right:8px;top:7px;height:5px;background:rgba(255,255,255,.75);border:1.5px solid #141414;box-shadow:0 calc(100% + 0px) 0 transparent;pointer-events:none}
+.spine .bookLabel{writing-mode:vertical-rl;transform:rotate(180deg);max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.spine .bookBand{position:absolute;left:0;right:0;bottom:9px;height:16px;background:var(--yellow);border-top:2.5px solid #141414;border-bottom:2.5px solid #141414;pointer-events:none}
+.spine:hover,.spine:focus-visible{transform:rotateY(-4deg) translateY(-16px) scale(1.04);filter:brightness(1.12);box-shadow:inset 5px 0 7px rgba(255,255,255,.3),inset -7px 0 9px rgba(0,0,0,.5),12px 14px 16px rgba(0,0,0,.55);z-index:3}
+.spine.on{transform:rotateY(6deg) translateY(-22px) scale(1.07);outline:3px solid var(--yellow);outline-offset:-8px;filter:brightness(1.15);box-shadow:inset 5px 0 7px rgba(255,255,255,.35),inset -7px 0 9px rgba(0,0,0,.45),14px 18px 20px rgba(0,0,0,.6);z-index:4}
 .spine.hide{display:none}
 #stage{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-width:0;position:relative}
 .burstDeco{position:absolute;font-weight:900;color:var(--blue);opacity:.9;pointer-events:none;user-select:none}
@@ -103,6 +109,22 @@ h1{font-size:clamp(30px,4.2vw,52px);line-height:.98;font-weight:900;letter-spaci
 .favBtn{background:none;border:0;font-size:17px;cursor:pointer;color:#fff;-webkit-text-stroke:1.6px #141414;line-height:1;padding:3px;flex:none;transition:transform .25s var(--spring)}
 .favBtn.on{color:var(--red)}
 .favBtn.pop{animation:starpop .4s var(--spring)}
+#ytSearchForm{display:flex;gap:8px}
+#ytQuery{flex:1;min-width:0;border:var(--bd);box-shadow:3px 3px 0 #141414;padding:10px 12px;font-weight:800;font-size:14px;outline:none;background:#fff;color:var(--ink)}
+#ytQuery:focus{box-shadow:5px 5px 0 var(--red)}
+#ytSearchBtn{background:var(--red);color:#fff;border:var(--bd);box-shadow:3px 3px 0 #141414;font-weight:900;padding:10px 14px;cursor:pointer;letter-spacing:.05em;transition:transform .18s var(--spring)}
+#ytSearchBtn:disabled{opacity:.55;cursor:wait}
+#ytResults{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ytRes{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper);border:2.5px solid #141414;box-shadow:3px 3px 0 #141414;padding:7px;cursor:pointer;animation:trackin .4s var(--spring) both;transition:transform .18s var(--spring)}
+.ytRes:hover{transform:translate(-2px,-2px)}
+.ytRes.on{background:var(--yellow)}
+.ytRes img{width:54px;height:54px;object-fit:cover;border:2.5px solid #141414;flex:none;background:#141414}
+.ytRes .ytMeta{flex:1;min-width:0}
+.ytRes .ytTitle{font-weight:900;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ytRes .ytArtist{font-size:11.5px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ytRes .ytDur{font:900 11px ui-monospace,monospace;flex:none}
+.ytState{font-weight:800;color:#666;padding:12px 6px;text-align:center;line-height:1.65;font-size:13px}
+.ytState a{color:var(--blue);font-weight:900}
 #histList{display:flex;flex-direction:column;gap:6px}
 .histBtn{text-align:left;background:var(--paper);border:2px solid #141414;box-shadow:3px 3px 0 #141414;padding:7px 10px;font-weight:800;font-size:12px;cursor:pointer;text-transform:uppercase;transition:transform .18s var(--spring)}
 .histBtn:hover{transform:translate(-2px,-2px)}
@@ -227,10 +249,10 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
  .track{padding:7px 8px}
  #audioWrap{aspect-ratio:16/6}
  #viz{height:26px}
- #rail{order:3;flex:none;height:104px;gap:6px;padding:8px 2px 6px;-webkit-overflow-scrolling:touch}
- .spine{flex:0 0 36px;height:100%;font-size:9px;padding:8px 0;box-shadow:3px 3px 0 #141414}
- .spine:hover,.spine:focus-visible{transform:rotate(180deg) translateY(6px)}
- .spine.on{transform:rotate(180deg) translateY(10px)}
+ #rail{order:3;flex:none;height:118px;gap:5px;padding:14px 8px 12px;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+ .spine{flex:0 0 40px;height:92px;font-size:9px;padding:12px 2px}
+ .spine:hover,.spine:focus-visible{transform:rotateY(-4deg) translateY(-10px)}
+ .spine.on{transform:rotateY(6deg) translateY(-14px) scale(1.06)}
  footer{display:none}
  footer span:last-child{display:none}
  .controls{gap:20px;margin:12px 0 14px}
@@ -247,7 +269,8 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
  h1{font-size:21px}
  #tracks{max-height:100px}
  #audioWrap{aspect-ratio:16/5}
- #rail{grid-column:1/-1;grid-row:2;height:74px}
+ #rail{grid-column:1/-1;grid-row:2;height:88px;padding-top:12px}
+ .spine{height:64px}
  header{padding:7px 12px 3px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -302,6 +325,10 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
      <button id="addBag">+ MASUK TAS</button>
     </div>
     <div id="stars" role="radiogroup" aria-label="Nilai album ini"><span class="lbl">NILAI ALBUM</span></div>
+   </div>
+   <div class="card" id="ytSearchCard"><h2>🔎 CARI DI YOUTUBE MUSIC</h2>
+    <form id="ytSearchForm"><input id="ytQuery" type="search" placeholder="Judul lagu / artis… mis. Hindia Evaluasi" aria-label="Cari lagu di YouTube Music" autocomplete="off"><button id="ytSearchBtn" type="submit">CARI ▶</button></form>
+    <div id="ytResults"><div class="ytState">Ketik lagu apa pun, hasil dari katalog YouTube Music<br>langsung bisa diputar di sini ★</div></div>
    </div>
    <div class="card"><h2><span id="trackHead">DAFTAR LAGU</span><button id="favToggle" aria-pressed="false">♥ FAVORIT</button></h2><div id="tracks"></div></div>
    <div class="card" id="playerCard">
@@ -379,7 +406,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 let favs=new Set(store.get("putarFavs",[]));
 let stars=store.get("putarStars",{});
 let history=store.get("putarHistory",[]);
-let queue=store.get("putarQueue",[]).filter(q=>Array.isArray(q)&&q.length===2);
+let queue=store.get("putarQueue",[]).filter(q=>Array.isArray(q)&&q.length===2&&q[0]<10);
 const rail=$("rail");
 /* visualizer bars (simulasi, ikut status putar) */
 const viz=$("viz");
@@ -423,13 +450,23 @@ function stats(){
 }
 function addSpine(a,i){
  const b=document.createElement("button");
- b.className="spine";b.style.background=a.spine;{const c=a.spine.replace("#","");const lum=(.299*parseInt(c.slice(0,2),16)+.587*parseInt(c.slice(2,4),16)+.114*parseInt(c.slice(4,6),16));if(lum<110)b.style.color="#fff"}
- b.textContent=`${a.artist} — ${a.title}`;b.title=`${a.artist} · ${a.title} (${a.year})`;
+ b.className="spine";b.style.setProperty("--spine",a.spine);if(a.cover)b.style.setProperty("--coverImg",`url("${a.cover}")`);
+ b.innerHTML=`<span class="bookBand"></span><span class="bookLabel"></span>`;b.querySelector(".bookLabel").textContent=`${a.artist} — ${a.title}`;b.title=`${a.artist} · ${a.title} (${a.year})`;
  b.setAttribute("aria-label",`Pilih album ${a.title} oleh ${a.artist}`);
  b.onclick=()=>{sharedCover(b);sfxAt("ズバッ!",b);select(i,0,true)};
  rail.appendChild(b);
 }
 ALBUMS.forEach(addSpine);
+/* rak buku: tilt 3D mengikuti pointer, buku terpilih naik sendiri */
+if(!RM){
+ rail.addEventListener("pointermove",e=>{
+  const b=e.target.closest(".spine");if(!b)return;
+  const r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+  b.style.transform=`rotateY(${px*26}deg) rotateX(${-py*10}deg) translateY(-18px) scale(1.05)`;
+ });
+ rail.addEventListener("pointerout",e=>{const b=e.target.closest(".spine");if(b)b.style.transform=""});
+ rail.addEventListener("scroll",()=>{const on=rail.querySelector(".spine.on");if(on)on.style.transform=""},{passive:true});
+}
 function modeAlbums(){return ALBUMS.map((a,i)=>i).filter(i=>mode==="full"?ALBUMS[i].full:!ALBUMS[i].full)}
 function applyModeFilter(){
  const q=$("search").value.trim().toLowerCase();
@@ -579,7 +616,7 @@ function updateMediaSession(){
  if(!("mediaSession" in navigator))return;
  const a=ALBUMS[ai];if(!a||!a.tracks[ti])return;
  try{
-  navigator.mediaSession.metadata=new MediaMetadata({title:a.tracks[ti][0],artist:a.artist,album:a.title,
+  navigator.mediaSession.metadata=new MediaMetadata({title:a.tracks[ti][4]||a.tracks[ti][0],artist:a.tracks[ti][3]||a.artist,album:a.title,
    artwork:[{src:a.cover,sizes:"600x600",type:"image/jpeg"},{src:"icons/icon-512.png",sizes:"512x512",type:"image/png"}]});
   navigator.mediaSession.playbackState=playing?"playing":"paused";
  }catch(e){}
@@ -815,7 +852,7 @@ $("search").addEventListener("input",e=>{
  if(!RM)[...rail.children].forEach((el,i)=>{
   if(el.classList.contains("hide"))return;
   const now=el.getBoundingClientRect(),dx=before[i].left-now.left;
-  if(dx)el.animate([{transform:`rotate(180deg) translateX(${-dx}px)`},{transform:"rotate(180deg)"}],{duration:380,easing:"cubic-bezier(.34,1.4,.4,1)"});
+  if(dx)el.animate([{transform:`translateX(${-dx}px) rotateY(-14deg)`},{transform:"rotateY(-14deg)"}],{duration:380,easing:"cubic-bezier(.34,1.4,.4,1)"});
  });
  if(q&&first>=0&&first!==ai)select(first,0,false);
 });
@@ -890,7 +927,7 @@ async function loadLyrics(){
  let data=store.get(cacheKey,null),fetchFailed=false;
  if(!data){
   try{
-   const u="https://lrclib.net/api/get?"+new URLSearchParams({artist_name:a.artist,track_name:t[0],album_name:a.title,duration:t[2]});
+   const u="https://lrclib.net/api/get?"+new URLSearchParams({artist_name:t[3]||a.artist,track_name:t[4]||t[0],album_name:a.search?"":a.title,duration:t[2]});
    const r=await fetch(u,{headers:{"X-User-Agent":"PUTAR/1.0 (https://hangxn.github.io/putar/)"}});
    if(r.ok){data=await r.json();store.set(cacheKey,{syncedLyrics:data.syncedLyrics||null,plainLyrics:data.plainLyrics||null,instrumental:!!data.instrumental})}
   }catch(e){fetchFailed=true}
@@ -935,6 +972,110 @@ $("lyrToggle").onclick=()=>setLyrOpen(!lyrOpen);
 $("lyrBack").onclick=()=>{lyrOffset-=5;lyrOffsets[lyrKey]=lyrOffset;store.set("putarLyrOffsets",lyrOffsets);renderLyrOff();syncLyrics(curTime(),true)};
 $("lyrFwd").onclick=()=>{lyrOffset+=5;lyrOffsets[lyrKey]=lyrOffset;store.set("putarLyrOffsets",lyrOffsets);renderLyrOff();syncLyrics(curTime(),true)};
 setLyrOpen(lyrOpen);
+
+/* ===== pencarian YouTube Music (Piped/Invidious publik, tanpa key) ===== */
+const YT_INSTANCES=[
+ {kind:"piped",base:"https://pipedapi.ducks.party"},
+ {kind:"piped",base:"https://api.piped.private.coffee"},
+ {kind:"invidious",base:"https://yt.chocolatemoo53.com"},
+ {kind:"piped",base:"https://pipedapi.kavin.rocks"},
+ {kind:"piped",base:"https://pipedapi.leptons.xyz"}
+];
+let searchAlbumIdx=-1,ytSearching=false,ytResultsData=[];
+async function fetchJSONTimeout(url,ms){
+ const c=new AbortController();const h=setTimeout(()=>c.abort(),ms||9000);
+ try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}
+ finally{clearTimeout(h)}
+}
+function cleanYTTitle(t){return (t||"").replace(/\s*[\(\[](official|audio|video|lyric|visualizer|mv)[^\)\]]*[\)\]]/gi,"").trim()||t}
+async function searchYTMusic(q){
+ let lastErr=null;
+ for(const inst of YT_INSTANCES){
+  try{
+   if(inst.kind==="piped"){
+    const d=await fetchJSONTimeout(`${inst.base}/search?q=${encodeURIComponent(q)}&filter=music_songs`);
+    const items=(d.items||[]).filter(x=>x.url&&x.url.includes("v=")).slice(0,15).map(x=>({
+     id:x.url.split("v=")[1].split("&")[0],title:cleanYTTitle(x.title),artist:(x.uploaderName||"YouTube Music").replace(/\s*-\s*Topic$/,""),
+     dur:Math.max(0,x.duration||0),thumb:x.thumbnail||`https://i.ytimg.com/vi/${x.url.split("v=")[1].split("&")[0]}/hqdefault.jpg`}));
+    if(items.length)return{items,via:inst.base.replace("https://","")};
+   }else{
+    const d=await fetchJSONTimeout(`${inst.base}/api/v1/search?q=${encodeURIComponent(q)}&type=video`);
+    const items=(Array.isArray(d)?d:[]).filter(x=>x.videoId).slice(0,15).map(x=>({
+     id:x.videoId,title:cleanYTTitle(x.title),artist:(x.author||"YouTube Music").replace(/\s*-\s*Topic$/,""),
+     dur:Math.max(0,x.lengthSeconds||0),thumb:(x.videoThumbnails&&x.videoThumbnails[0]&&x.videoThumbnails[0].url)||`https://i.ytimg.com/vi/${x.videoId}/hqdefault.jpg`}));
+    if(items.length)return{items,via:inst.base.replace("https://","")};
+   }
+  }catch(e){lastErr=e}
+ }
+ throw lastErr||new Error("semua instance gagal");
+}
+function renderYTResults(items,via,q){
+ const box=$("ytResults");box.innerHTML="";
+ const note=document.createElement("div");note.className="vizNote";note.style.textAlign="left";
+ note.textContent=`${items.length} hasil · via ${via} · ketuk buat putar, ＋ antre, ♥ favorit`;
+ box.appendChild(note);
+ items.forEach((r,i)=>{
+  const row=document.createElement("div");row.style.display="flex";row.style.alignItems="stretch";gapFix(row);
+  function gapFix(el){el.style.gap="7px"}
+  const b=document.createElement("button");b.className="ytRes"+(ai===searchAlbumIdx&&ti===i?" on":"");
+  b.style.animationDelay=(i*45)+"ms";
+  b.innerHTML=`<img alt="" loading="lazy" src="${r.thumb}"><span class="ytMeta"><span class="ytTitle"></span><span class="ytArtist"></span></span><span class="ytDur">${r.dur?fmt(r.dur):""}</span>`;
+  b.querySelector(".ytTitle").textContent=r.title;
+  b.querySelector(".ytArtist").textContent=r.artist;
+  b.setAttribute("aria-label",`Putar ${r.title} oleh ${r.artist}`);
+  b.onclick=()=>playYTResult(i,b);
+  const qb=document.createElement("button");qb.className="queueBtn";qb.textContent="＋";qb.title="Tambah ke antrean";
+  qb.setAttribute("aria-label","Tambah "+r.title+" ke antrean");
+  qb.onclick=()=>{ensureSearchAlbum(q);addQueue(searchAlbumIdx,i,qb)};
+  const fb=document.createElement("button");fb.className="favBtn";fb.textContent="♥";
+  fb.setAttribute("aria-label","Jadikan favorit "+r.title);
+  fb.onclick=()=>{ensureSearchAlbum(q);toggleFav(searchAlbumIdx,i,fb);fb.classList.toggle("on",favs.has(favKey(searchAlbumIdx,i)))};
+  if(searchAlbumIdx>=0)fb.classList.toggle("on",favs.has(favKey(searchAlbumIdx,i)));
+  row.appendChild(b);row.appendChild(qb);row.appendChild(fb);box.appendChild(row);
+ });
+}
+function ensureSearchAlbum(q){
+ const tracks=ytResultsData.map(r=>[`${r.title} — ${r.artist}`,r.id,r.dur||210,r.artist,r.title]);
+ const cover=ytResultsData[0]?ytResultsData[0].thumb:"";
+ if(searchAlbumIdx<0){
+  ALBUMS.push({artist:"YouTube Music",title:"Hasil: "+q,genre:"Pencarian",year:new Date().getFullYear(),price:"GRATIS",
+   dur:ytResultsData.length+" LAGU",vinyl:"#141414",label:"#ffcf3f",spine:"#c81e1e",bg:["#ffcf3f","#141414","#c81e1e"],
+   cover,search:true,tracks});
+  searchAlbumIdx=ALBUMS.length-1;addSpine(ALBUMS[searchAlbumIdx],searchAlbumIdx);
+ }else{
+  const a=ALBUMS[searchAlbumIdx];a.title="Hasil: "+q;a.tracks=tracks;a.cover=cover;a.dur=ytResultsData.length+" LAGU";
+  const el=rail.children[searchAlbumIdx];
+  if(el){el.style.setProperty("--coverImg",`url("${cover}")`);el.title=`YouTube Music · Hasil: ${q}`;el.querySelector(".bookLabel").textContent=`YouTube Music — Hasil: ${q}`}
+ }
+ applyModeFilter();
+}
+function playYTResult(i,el){
+ const q=$("ytQuery").value.trim();
+ ensureSearchAlbum(q);
+ mode="famous";applyModeFilter();
+ if(el)sfxAt("ドン!",el);
+ select(searchAlbumIdx,i,true);
+ [...$("ytResults").querySelectorAll(".ytRes")].forEach((x,j)=>x.classList.toggle("on",j===i));
+ $("playerCard").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+}
+$("ytSearchForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const q=$("ytQuery").value.trim();
+ if(!q||ytSearching)return;
+ ytSearching=true;
+ const btn=$("ytSearchBtn");btn.disabled=true;btn.textContent="MENCARI…";
+ $("ytResults").innerHTML='<div class="ytState">Mencari di YouTube Music… シュッ!</div>';
+ try{
+  const {items,via}=await searchYTMusic(q);
+  ytResultsData=items;
+  renderYTResults(items,via,q);
+  toast(`${items.length} lagu ketemu di YouTube Music 🔎`);
+ }catch(err){
+  $("ytResults").innerHTML=`<div class="ytState">Server pencarian lagi tumbang semua 😖<br>Coba lagi sebentar, atau buka langsung:<br><a href="https://music.youtube.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">music.youtube.com ↗</a></div>`;
+  toast("Pencarian YT Music gagal, coba lagi ya");
+ }finally{ytSearching=false;btn.disabled=false;btn.textContent="CARI ▶"}
+});
+
 /* link share: ?album=&track= */
 const params=new URLSearchParams(location.search);
 const pAlbum=parseInt(params.get("album")),pTrack=parseInt(params.get("track"));
@@ -961,5 +1102,6 @@ fetch("api/albums.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.js
 }).catch(()=>{mode="famous";applyModeFilter();toast("API Musik gagal dimuat, mode album terkenal aja")});
 </script>
 <!-- putar-v9-audio-first-antrean-pwa-native -->
+<!-- putar-v10-cari-ytmusic-rak-buku-3d -->
 </body>
 </html>
