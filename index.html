@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PUTAR — Bilik Dengar Vinyl</title>
+<meta name="description" content="PUTAR: pilih album dari rak spine, putar vinyl-nya, dengar langsung dari YouTube.">
+<meta property="og:title" content="PUTAR — Bilik Dengar Vinyl">
+<meta property="og:description" content="Rak vinyl interaktif, audio asli dari YouTube.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ffcf3f'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%23111'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#f5f1e8;--dim:rgba(245,241,232,.62);--line:rgba(245,241,232,.16);--card:rgba(12,12,16,.55);--acc:#ffcf3f;--ease:cubic-bezier(.22,1,.36,1)}
+html,body{height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);overflow:hidden;background:#0b0b10}
+#bg{position:fixed;inset:-12%;z-index:0;transition:opacity 1.1s var(--ease);filter:blur(70px) saturate(1.25);opacity:.85}
+#bg2{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 90% at 50% 0%,transparent 40%,rgba(0,0,0,.72) 100%)}
+#app{position:relative;z-index:1;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;min-width:0;align-items:center;gap:14px;padding:14px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.22em;font-size:22px}
+.logo .disc{width:30px;height:30px;border-radius:50%;background:repeating-radial-gradient(circle,#1a1a1e 0 2px,#26262c 2px 4px);display:grid;place-items:center;animation:spin 7s linear infinite}
+.logo .disc i{width:11px;height:11px;border-radius:50%;background:var(--acc);display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{white-space:nowrap;font-size:11px;letter-spacing:.28em;color:var(--dim);text-transform:uppercase}
+.spacer{flex:1;min-width:0}
+.pill{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);backdrop-filter:blur(10px)}
+.pill button{background:none;border:0;color:var(--dim);padding:8px 16px;font:700 12px/1 inherit;letter-spacing:.14em;cursor:pointer}
+.pill button.on{background:var(--ink);color:#111}
+.booth{font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--dim);text-align:right}
+.booth b{color:#7ee787}
+#search{background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:9px 15px;font:600 13px inherit;width:170px;outline:none;backdrop-filter:blur(10px)}
+#search:focus{border-color:var(--acc)}
+main{display:grid;grid-template-columns:150px minmax(0,1fr) 360px;gap:18px;padding:4px 20px 10px;min-height:0;align-items:stretch}
+/* spine rail kiri */
+#rail{display:flex;min-width:0;gap:5px;align-items:stretch;min-height:0}
+.spine{flex:1;min-width:0;border:0;border-radius:6px 6px 3px 3px;cursor:pointer;position:relative;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;padding:12px 0;font:800 11px/1.25 inherit;letter-spacing:.16em;text-transform:uppercase;transition:transform .35s var(--ease),filter .35s;box-shadow:inset -3px 0 6px rgba(0,0,0,.35),inset 2px 0 3px rgba(255,255,255,.18);overflow:hidden;text-align:center}
+.spine:hover,.spine:focus-visible{transform:rotate(180deg) translateY(10px);filter:brightness(1.18)}
+.spine.on{outline:2px solid var(--ink);outline-offset:-2px;filter:brightness(1.22)}
+.spine.hide{display:none}
+/* stage */
+#stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0}
+#deck{position:relative;width:min(46vh,86%);aspect-ratio:1.08}
+#sleeve{position:relative;width:70%;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(0,0,0,.45));aspect-ratio:1;border-radius:8px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.6);z-index:2}
+#sleeveText{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;font:900 20px/1.25 inherit;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,241,232,.85)}
+#sleeve img{position:relative;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s var(--ease)}
+#vinyl{position:absolute;top:1%;left:33%;width:67%;aspect-ratio:1;border-radius:50%;z-index:1;box-shadow:0 24px 50px rgba(0,0,0,.55);transition:left .8s var(--ease)}
+#vinyl .grooves{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
+#vinyl .sheen{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,transparent 0 40deg,rgba(255,255,255,.20) 55deg,transparent 75deg,transparent 200deg,rgba(255,255,255,.12) 220deg,transparent 240deg)}
+#vinyl .label{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;text-align:center;font:900 10px/1.3 inherit;letter-spacing:.14em;color:#111;padding:6px}
+#vinyl .hole{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#0b0b10;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+#vinyl.spinning{animation:spin var(--spinDur,1.8s) linear infinite}
+#arm{position:absolute;right:4%;top:-8%;width:34%;height:72%;z-index:3;pointer-events:none;transform-origin:82% 12%;transform:rotate(-24deg);transition:transform 1.1s var(--ease)}
+#arm.on{transform:rotate(2deg)}
+#arm svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+#year{position:relative;z-index:4;display:flex;align-items:baseline;gap:10px;font:700 11px ui-monospace,monospace;letter-spacing:.3em;color:var(--dim)}
+#year b{font:900 34px/1 inherit;letter-spacing:0;color:var(--ink)}
+/* panel kanan */
+#panel{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;padding-right:2px;scrollbar-width:none}
+#panel::-webkit-scrollbar{display:none}
+.meta{font:700 11px ui-monospace,monospace;letter-spacing:.26em;color:var(--dim);text-transform:uppercase}
+h1{font-size:clamp(30px,4.2vw,52px);line-height:.98;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
+.badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{border:1px solid var(--line);border-radius:6px;padding:4px 9px;font:800 11px ui-monospace,monospace;letter-spacing:.1em;background:var(--card)}
+.price{font:900 22px inherit}
+#addBag{margin-left:auto;background:var(--acc);color:#111;border:0;border-radius:999px;padding:11px 20px;font:900 13px inherit;letter-spacing:.1em;cursor:pointer;transition:transform .2s var(--ease)}
+#addBag:hover{transform:translateY(-2px)}
+#addBag:active{transform:scale(.96)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(14px)}
+.card h2{font:800 11px ui-monospace,monospace;letter-spacing:.26em;color:var(--dim);margin-bottom:10px}
+.track{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--dim);padding:9px 10px;border-radius:10px;font:700 13px inherit;cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
+.track:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+.track.on{background:rgba(255,255,255,.1);color:var(--ink)}
+.track .no{font:700 11px ui-monospace,monospace;width:22px}
+.track .eq{display:none;gap:2px;align-items:flex-end;height:12px;margin-left:auto}
+.track.on .eq{display:flex}
+.eq i{width:3px;background:var(--acc);animation:eq .7s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{from{height:4px}to{height:12px}}
+#ytWrap{border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000}
+#ytWrap iframe{width:100%;height:100%;border:0;display:block}
+.now{font:800 13px inherit;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 2px}
+.now small{color:var(--dim);font-weight:600}
+.controls{display:flex;align-items:center;gap:10px;margin-top:10px}
+#play{flex:1;background:var(--ink);color:#111;border:0;border-radius:999px;padding:13px;font:900 14px inherit;letter-spacing:.16em;cursor:pointer}
+.iconBtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:16px;cursor:pointer}
+input[type=range]{accent-color:var(--acc);width:100%;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;font:700 11px ui-monospace,monospace;color:var(--dim);margin-top:10px}
+.row output{color:var(--ink);min-width:38px;text-align:right}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--dim);padding:7px 13px;font:800 11px ui-monospace,monospace;cursor:pointer}
+.seg button.on{background:var(--acc);color:#111}
+footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;border-top:1px solid var(--line);font:600 10px ui-monospace,monospace;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+#toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);background:var(--ink);color:#111;font:800 13px inherit;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.4s var(--ease);z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+ main{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:10px;padding:0 14px 6px}
+ #rail{order:3;height:86px}
+ .spine{writing-mode:horizontal-tb;transform:none;font-size:9px;padding:8px 2px;align-items:flex-start}
+ .spine:hover{transform:translateY(-6px)}
+ #stage{order:1;gap:6px;overflow:hidden}
+ #deck{width:min(34vh,78vw)}
+ #year b{font-size:24px}
+ #panel{order:2;overflow:visible}
+ h1{font-size:28px}
+ .booth{display:none}
+ #search{width:92px;padding:8px 11px}
+ .tag{display:none}
+ .pill button{padding:8px 10px}
+ header{gap:8px;padding:12px 14px}
+ #deck{width:min(36vh,84vw)}
+ footer span:last-child{display:none}
+ body{overflow-y:auto;overflow-x:hidden}
+ #app{height:auto;min-height:100dvh}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="bg2"></div>
+<div id="app">
+ <header>
+  <div class="logo"><span class="disc"><i></i></span>PUTAR</div>
+  <div class="tag">Bilik dengar vinyl</div>
+  <div class="spacer"></div>
+  <input id="search" type="search" placeholder="Cari album / artis" aria-label="Cari album">
+  <nav class="pill" aria-label="Navigasi">
+   <button class="on" id="tabShelf">RAK</button>
+   <button id="tabBag">TAS <span id="bagCount">0</span></button>
+  </nav>
+  <div class="booth"><b>●</b> BOOTH 1 | BEBAS<br>BOGOR, ID</div>
+ </header>
+ <main>
+  <nav id="rail" aria-label="Rak album"></nav>
+  <section id="stage" aria-label="Panggung dengar">
+   <div id="deck">
+    <div id="vinyl"><div class="grooves"></div><div class="sheen"></div><div class="label" id="vLabel"></div><div class="hole"></div></div>
+    <div id="sleeve"><div id="sleeveText"></div><img id="cover" alt="Sampul album"></div>
+    <div id="arm" aria-hidden="true"><svg viewBox="0 0 200 320">
+      <circle cx="164" cy="38" r="30" fill="#2a2a30" stroke="#8b8b94" stroke-width="3"/>
+      <circle cx="164" cy="38" r="12" fill="#c9c9d1"/>
+      <rect x="150" y="-6" width="28" height="20" rx="6" fill="#3a3a42" stroke="#8b8b94"/>
+      <path d="M164 38 C150 120 96 190 58 268" fill="none" stroke="#d7d7de" stroke-width="9" stroke-linecap="round"/>
+      <path d="M164 38 C150 120 96 190 58 268" fill="none" stroke="#77777f" stroke-width="3" stroke-linecap="round"/>
+      <g transform="rotate(38 58 268)"><rect x="40" y="262" width="38" height="17" rx="4" fill="#1c1c20" stroke="#9a9aa3"/><rect x="52" y="279" width="5" height="12" fill="#ffcf3f"/></g>
+    </svg></div>
+   </div>
+   <div id="year">RILIS <b id="yearNum"></b></div>
+  </section>
+  <aside id="panel">
+   <div>
+    <div class="meta" id="meta"></div>
+    <h1 id="title"></h1>
+    <div class="badges" style="margin-top:12px">
+     <span class="badge">BARU</span><span class="badge">LP</span><span class="badge" id="durBadge"></span>
+     <span class="price" id="price"></span>
+     <button id="addBag">+ MASUK TAS</button>
+    </div>
+   </div>
+   <div class="card"><h2>DAFTAR LAGU — KETUK BUAT PUTAR</h2><div id="tracks"></div></div>
+   <div class="card">
+    <h2>PEMUTAR — AUDIO ASLI DARI YOUTUBE ↗</h2>
+    <div id="ytWrap"><div id="yt"></div></div>
+    <div class="now"><small id="nowIdx"></small> <span id="nowTitle"></span></div>
+    <div class="row"><span id="tCur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Geser posisi lagu"><span id="tDur">0:00</span></div>
+    <div class="controls">
+     <button class="iconBtn" id="prevT" aria-label="Lagu sebelumnya">⏮</button>
+     <button id="play">▶ PUTAR</button>
+     <button class="iconBtn" id="nextT" aria-label="Lagu berikutnya">⏭</button>
+    </div>
+    <div class="row"><span>VOL</span><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"><output id="volOut">80</output></div>
+    <div class="row"><span>KECEPATAN</span>
+     <div class="seg" id="rpm"><button data-rate="1" class="on">33⅓ RPM</button><button data-rate="1.35">45 RPM</button></div>
+     <span style="margin-left:auto">PITCH IKUT KECEPATAN*</span>
+    </div>
+    <div class="row"><span>PITCH</span><input id="pitch" type="range" min="-8" max="8" step="0.5" value="0" aria-label="Pitch"><output id="pitchOut">0.0</output></div>
+   </div>
+  </aside>
+ </main>
+ <footer>
+  <span>Pilih dari rak · ← → ganti album · Spasi putar/jeda</span>
+  <span id="session">Sesi ini 0 piringan · simpan 3 hari</span>
+ </footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const ALBUMS=[
+ {artist:"Linkin Park",title:"Meteora",genre:"Alternative",year:2003,price:"$32",dur:"37 MENIT",vinyl:"#17171c",label:"#c8b48a",spine:"#4a3b28",bg:["#6b543a","#2c2620","#8a6f4d"],tracks:[["Numb","kXYiU_JCYtU"],["Faint","LYU-8IFcDPw"],["Breaking the Habit","v2H4l9RpkwM"]]},
+ {artist:"Billie Eilish",title:"Hit Me Hard and Soft",genre:"Alt Pop",year:2024,price:"$34",dur:"44 MENIT",vinyl:"#123a6e",label:"#7fc4e8",spine:"#0e3a5c",bg:["#0d4d7a","#06263f","#1b7fae"],tracks:[["Birds of a Feather","d5gf9dXbPi0"],["Lunch","MB3VkzPdgLA"],["Chihiro","BY_XwvKogC8"]]},
+ {artist:"Michael Jackson",title:"Thriller",genre:"Pop",year:1982,price:"$38",dur:"42 MENIT",vinyl:"#141416",label:"#e8e3d5",spine:"#7a1622",bg:["#8c1d2f","#2b0d14","#c94f5e"],tracks:[["Billie Jean","Zi_XLOBDo_Y"],["Beat It","oRdxUFDoQe0"],["Thriller","sOnqjkJTMaA"]]},
+ {artist:"Daft Punk",title:"Random Access Memories",genre:"Electronic",year:2013,price:"$36",dur:"74 MENIT",vinyl:"#1c1a14",label:"#e8c96a",spine:"#8a6d1f",bg:["#a8842c","#3a2f10","#e0b84f"],tracks:[["Get Lucky","5NV6Rdv1a3I"],["Instant Crush","a5uQMwRMHcs"],["Lose Yourself to Dance","NF-kLy44Hls"]]},
+ {artist:"Arctic Monkeys",title:"AM",genre:"Indie Rock",year:2013,price:"$30",dur:"42 MENIT",vinyl:"#101012",label:"#f0ead8",spine:"#1d1d22",bg:["#3a3a42","#101014","#6e6e7a"],tracks:[["Do I Wanna Know?","bpOSxM0rNPM"],["R U Mine?","VQH8ZTgna3Q"],["Why'd You Only Call Me When You're High?","6366dxFf-Os"]]},
+ {artist:"The Weeknd",title:"After Hours",genre:"R&B",year:2020,price:"$33",dur:"56 MENIT",vinyl:"#5c0f16",label:"#e8452c",spine:"#8c1420",bg:["#a01824","#2c050a","#e8452c"],tracks:[["Blinding Lights","4NRXx6U8ABQ"],["Save Your Tears","XXYlFuWEuKI"],["Heartless","1DpH-icPpl0"]]},
+ {artist:"Dua Lipa",title:"Future Nostalgia",genre:"Dance Pop",year:2020,price:"$31",dur:"37 MENIT",vinyl:"#d94f8e",label:"#ffd3e6",spine:"#c23a78",bg:["#e05c9c","#4a1030","#7a5ce0"],tracks:[["Levitating","TUVcZfQe-Kw"],["Don't Start Now","oygrmJFKYZY"],["Physical","9HDEHj2yzew"]]},
+ {artist:"Nirvana",title:"Nevermind",genre:"Grunge",year:1991,price:"$29",dur:"49 MENIT",vinyl:"#12262e",label:"#9fd4e0",spine:"#175263",bg:["#1b6a80","#082830","#3fa8bf"],tracks:[["Smells Like Teen Spirit","hTWKbfoikeg"],["Come As You Are","vabnZ9-ex7o"],["Lithium","pkcJEvMcnEg"]]},
+ {artist:"Adele",title:"25",genre:"Soul Pop",year:2015,price:"$30",dur:"48 MENIT",vinyl:"#201a16",label:"#d8c8b0",spine:"#5c4a38",bg:["#7a6248","#2a2018","#b09468"],tracks:[["Hello","YQHsXMglC9A"],["When We Were Young","DDWKuo3gXMQ"],["Send My Love","fk4BbF7B29w"]]},
+ {artist:"Tame Impala",title:"Currents",genre:"Psychedelic",year:2015,price:"$32",dur:"51 MENIT",vinyl:"#3a1c5c",label:"#c9a0e8",spine:"#5c2c8c",bg:["#6e3aa8","#241040","#e07a3a"],tracks:[["The Less I Know the Better","2SUwOgmvzK4"],["Let It Happen","pFptt7Cargc"]]}
+];
+const $=id=>document.getElementById(id);
+let ai=0,ti=0,bag=0,played=new Set(),player=null,ready=false,playing=false,rate=1,pitch=0,seeking=false;
+const rail=$("rail");
+ALBUMS.forEach((a,i)=>{
+ const b=document.createElement("button");
+ b.className="spine";b.style.background=`linear-gradient(180deg,${a.spine},#0d0d10 130%)`;
+ b.textContent=`${a.artist} — ${a.title}`;b.title=`${a.artist} · ${a.title} (${a.year})`;
+ b.setAttribute("aria-label",`Pilih album ${a.title} oleh ${a.artist}`);
+ b.onclick=()=>select(i,0,true);
+ rail.appendChild(b);
+});
+function fmt(s){if(!isFinite(s)||s<0)s=0;return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400)}
+function render(){
+ const a=ALBUMS[ai];
+ document.documentElement.style.setProperty("--acc",a.label);
+ $("bg").style.background=`radial-gradient(55% 55% at 22% 30%,${a.bg[0]},transparent 70%),radial-gradient(50% 60% at 82% 22%,${a.bg[2]},transparent 70%),radial-gradient(70% 70% at 55% 95%,${a.bg[1]},transparent 75%),${a.bg[1]}`;
+ const cover=$("cover");cover.style.opacity=0;
+ const img=new Image();img.onload=()=>{cover.src=img.src;cover.style.opacity=1};
+ img.src=`https://i.ytimg.com/vi/${a.tracks[0][1]}/hqdefault.jpg`;
+ cover.alt=`Sampul ${a.title} — ${a.artist}`;$("sleeveText").textContent=a.artist+" — "+a.title;
+ const v=$("vinyl");v.style.background=`radial-gradient(circle,${a.vinyl} 58%,#000 130%)`;
+ $("vLabel").style.background=a.label;$("vLabel").textContent=a.artist.toUpperCase();
+ $("meta").textContent=`${a.artist} · ${a.genre} · ${a.year}`;
+ $("title").textContent=a.title;
+ $("durBadge").textContent=a.dur;$("price").textContent=a.price;
+ $("yearNum").textContent=a.year;
+ [...rail.children].forEach((el,i)=>el.classList.toggle("on",i===ai));
+ $("tracks").innerHTML="";
+ a.tracks.forEach((t,i)=>{
+  const b=document.createElement("button");b.className="track"+(i===ti?" on":"");
+  b.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")}</span><span>${t[0]}</span><span class="eq"><i></i><i></i><i></i></span>`;
+  b.onclick=()=>select(ai,i,true);
+  $("tracks").appendChild(b);
+ });
+ $("nowIdx").textContent=`${ti+1} / ${a.tracks.length} —`;
+ $("nowTitle").textContent=a.tracks[ti][0];
+ document.title=`PUTAR — ${a.title} · ${a.artist}`;
+}
+function loadVideo(autoplay){
+ if(!ready)return;
+ const id=ALBUMS[ai].tracks[ti][1];
+ if(autoplay)player.loadVideoById(id);else player.cueVideoById(id);
+ applyRate();
+}
+function select(nAlbum,nTrack,autoplay){
+ ai=(nAlbum+ALBUMS.length)%ALBUMS.length;ti=nTrack;
+ played.add(ai);$("session").textContent=`Sesi ini ${played.size} piringan · simpan 3 hari`;
+ render();loadVideo(autoplay);
+}
+function applyRate(){
+ const r=Math.min(2,Math.max(.25,rate*Math.pow(2,pitch/12)));
+ if(ready&&player.setPlaybackRate)player.setPlaybackRate(r);
+ $("vinyl").style.setProperty("--spinDur",(1.8/r)+"s");
+}
+function setPlayingUI(on){
+ playing=on;
+ $("play").textContent=on?"❚❚ JEDA":"▶ PUTAR";
+ $("vinyl").classList.toggle("spinning",on);
+ $("arm").classList.toggle("on",on);
+}
+$("play").onclick=()=>{if(!ready){toast("Pemutar YouTube lagi dimuat…");return}playing?player.pauseVideo():player.playVideo()};
+$("prevT").onclick=()=>select(ai,(ti-1+ALBUMS[ai].tracks.length)%ALBUMS[ai].tracks.length,true);
+$("nextT").onclick=()=>select(ai,(ti+1)%ALBUMS[ai].tracks.length,true);
+$("addBag").onclick=()=>{bag++;$("bagCount").textContent=bag;toast(`${ALBUMS[ai].title} masuk tas (${bag}) — disimpan 3 hari`)};
+$("tabBag").onclick=()=>toast(bag?`Tas lu isi ${bag} piringan, disimpan 3 hari`:"Tas masih kosong, pilih dari rak dulu");
+$("tabShelf").onclick=()=>rail.scrollIntoView({behavior:"smooth",block:"nearest"});
+$("search").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();let first=-1;
+ ALBUMS.forEach((a,i)=>{const hit=!q||(a.artist+" "+a.title+" "+a.genre).toLowerCase().includes(q);rail.children[i].classList.toggle("hide",!hit);if(hit&&first<0)first=i});
+ if(q&&first>=0&&first!==ai)select(first,0,false);
+});
+$("vol").addEventListener("input",e=>{$("volOut").textContent=e.target.value;if(ready)player.setVolume(+e.target.value)});
+$("pitch").addEventListener("input",e=>{pitch=+e.target.value;$("pitchOut").textContent=pitch.toFixed(1);applyRate()});
+$("rpm").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ [...$("rpm").children].forEach(x=>x.classList.toggle("on",x===b));
+ rate=+b.dataset.rate;applyRate();
+ toast(rate>1?"45 RPM — lebih ngebut, pitch ikut naik*":"33⅓ RPM — kecepatan standar");
+});
+$("seek").addEventListener("pointerdown",()=>seeking=true);
+$("seek").addEventListener("change",e=>{seeking=false;if(ready&&player.getDuration)player.seekTo(player.getDuration()*e.target.value/1000,true)});
+document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.code==="Space"){e.preventDefault();$("play").click()}
+ else if(e.key==="ArrowRight")select(ai+1,0,playing);
+ else if(e.key==="ArrowLeft")select(ai-1,0,playing);
+});
+setInterval(()=>{
+ if(!ready||!player.getCurrentTime)return;
+ const cur=player.getCurrentTime()||0,dur=player.getDuration()||0;
+ $("tCur").textContent=fmt(cur);$("tDur").textContent=fmt(dur);
+ if(!seeking&&dur)$("seek").value=Math.round(cur/dur*1000);
+},500);
+window.onYouTubeIframeAPIReady=()=>{
+ player=new YT.Player("yt",{videoId:ALBUMS[0].tracks[0][1],
+  playerVars:{playsinline:1,rel:0,modestbranding:1},
+  events:{
+   onReady:()=>{ready=true;player.setVolume(80);applyRate()},
+   onStateChange:e=>{
+    if(e.data===YT.PlayerState.PLAYING)setPlayingUI(true);
+    else if(e.data===YT.PlayerState.PAUSED)setPlayingUI(false);
+    else if(e.data===YT.PlayerState.ENDED)$("nextT").click();
+   },
+   onError:()=>toast("Video ini diblokir diputar di situs lain, coba lagu berikutnya")
+  }});
+};
+render();
+const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);
+</script>
+</body>
+</html>
