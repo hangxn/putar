@@ -78,3 +78,10 @@ volume, RPM 33⅓/45 + pitch (playbackRate asli).
   standalone, tema splash krem/kuning, offline shell + halaman offline,
   toast kalau ada versi baru. Service worker cuma cache shell + API JSON,
   tidak meng-cache audio/video.
+
+## v11 — buku bener + audit bug
+
+Spine rak buku diperbaiki: warna album asli + thumbnail sampul (fallback
+inisial berwarna kalau gambar gagal), label artis/album dua kolom kebaca,
+tahun di band kuning, label rak di atas rak (tidak menimpa buku).
+Audit click-by-click semua tombol + pencarian + antrean + lirik: 0 pageerror.

@@ -42,17 +42,23 @@ header{display:flex;min-width:0;align-items:center;gap:14px;padding:calc(14px + 
 #search{background:#fff;border:var(--bd);box-shadow:4px 4px 0 #141414;color:var(--ink);padding:9px 13px;font-weight:700;font-size:13px;width:175px;outline:none;transition:transform .2s var(--spring)}
 #search:focus{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:minmax(0,1fr) auto;gap:10px 24px;padding:4px 20px 8px;min-height:0}
-#rail{grid-column:1/-1;grid-row:2;display:flex;min-width:0;gap:7px;align-items:flex-end;justify-content:center;height:132px;overflow-x:auto;overflow-y:hidden;padding:16px 14px 14px;scrollbar-width:none;perspective:900px;perspective-origin:50% 0;scroll-snap-type:x proximity;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 34%),repeating-linear-gradient(92deg,#8a5a33 0 46px,#7c4f2b 46px 50px,#96683d 50px 96px),linear-gradient(180deg,#a06a3c,#6e4525);border:4px solid #141414;box-shadow:6px 6px 0 #141414,inset 0 -14px 0 #54331a,inset 0 -18px 0 rgba(255,220,170,.35),inset 0 10px 18px rgba(0,0,0,.45);position:relative}
-#rail::before{content:"";position:sticky;left:0;flex:0 0 0;align-self:stretch;box-shadow:-14px 0 18px rgba(0,0,0,.5);z-index:2;pointer-events:none}
-#rail::after{content:"RAK BUKU ALBUM 本棚";position:absolute;top:3px;right:12px;font:900 9px ui-monospace,monospace;letter-spacing:.24em;color:rgba(255,240,210,.85);text-shadow:1px 1px 0 #141414;pointer-events:none}
+#shelfWrap{grid-column:1/-1;grid-row:2;min-width:0;display:flex;flex-direction:column}
+.shelfLabel{display:flex;align-items:center;gap:10px;font:900 10px ui-monospace,monospace;letter-spacing:.26em;text-transform:uppercase;padding:0 4px 5px;color:var(--ink)}
+.shelfLabel .jp{color:var(--red);letter-spacing:.1em}
+.shelfLabel .hint{margin-left:auto;letter-spacing:.12em;opacity:.65;font-size:9px}
+#rail{display:flex;min-width:0;gap:7px;align-items:flex-end;justify-content:flex-start;height:162px;overflow-x:auto;overflow-y:hidden;padding:22px 14px 13px;scrollbar-width:none;perspective:900px;perspective-origin:50% 0;scroll-snap-type:x proximity;background:linear-gradient(180deg,rgba(0,0,0,.30),transparent 36%),repeating-linear-gradient(92deg,#8a5a33 0 46px,#7c4f2b 46px 50px,#96683d 50px 96px),linear-gradient(180deg,#a06a3c,#6e4525);border:4px solid #141414;box-shadow:6px 6px 0 #141414,inset 0 -14px 0 #54331a,inset 0 -18px 0 rgba(255,220,170,.35),inset 0 10px 18px rgba(0,0,0,.45);position:relative}
 #rail::-webkit-scrollbar{display:none}
-".spine{flex:1 1 56px;flex-shrink:0;max-width:104px;min-width:44px;height:104px;border:3px solid #141414;cursor:pointer;position:relative;color:#fff;display:flex;align-items:center;justify-content:center;padding:14px 3px;font-weight:900;font-size:11px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase;text-align:center;scroll-snap-align:center;transform-origin:50% 100%;transform:rotateY(-14deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .5s var(--spring),box-shadow .3s,filter .3s;background-color:var(--spine,#333);background-image:linear-gradient(90deg,rgba(0,0,0,.6),rgba(255,255,255,.18) 18%,rgba(0,0,0,.28) 45%,rgba(0,0,0,.62) 92%),linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),var(--coverImg,none);background-size:100% 100%,100% 100%,cover;background-position:center;text-shadow:1px 1px 0 #141414,-1px 0 0 rgba(0,0,0,.6);box-shadow:inset 5px 0 7px rgba(255,255,255,.25),inset -7px 0 9px rgba(0,0,0,.55),7px 3px 8px rgba(0,0,0,.5)}
-.spine::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:5px;background:repeating-linear-gradient(180deg,#fff8e6 0 2px,#d9c9a3 2px 3px);border-right:1.5px solid rgba(0,0,0,.55);opacity:.9;pointer-events:none}
-.spine::after{content:"";position:absolute;left:8px;right:8px;top:7px;height:5px;background:rgba(255,255,255,.75);border:1.5px solid #141414;box-shadow:0 calc(100% + 0px) 0 transparent;pointer-events:none}
-.spine .bookLabel{writing-mode:vertical-rl;transform:rotate(180deg);max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
-.spine .bookBand{position:absolute;left:0;right:0;bottom:9px;height:16px;background:var(--yellow);border-top:2.5px solid #141414;border-bottom:2.5px solid #141414;pointer-events:none}
-.spine:hover,.spine:focus-visible{transform:rotateY(-4deg) translateY(-16px) scale(1.04);filter:brightness(1.12);box-shadow:inset 5px 0 7px rgba(255,255,255,.3),inset -7px 0 9px rgba(0,0,0,.5),12px 14px 16px rgba(0,0,0,.55);z-index:3}
-.spine.on{transform:rotateY(6deg) translateY(-22px) scale(1.07);outline:3px solid var(--yellow);outline-offset:-8px;filter:brightness(1.15);box-shadow:inset 5px 0 7px rgba(255,255,255,.35),inset -7px 0 9px rgba(0,0,0,.45),14px 18px 20px rgba(0,0,0,.6);z-index:4}
+.spine{flex:0 0 62px;height:128px;border:3px solid #141414;border-radius:3px 5px 2px 2px;cursor:pointer;position:relative;color:#fff;display:flex;flex-direction:column;align-items:center;padding:5px 3px 0;font-weight:900;text-transform:uppercase;scroll-snap-align:center;transform-origin:50% 100%;transform:rotateY(-10deg);transform-style:preserve-3d;transition:transform .5s var(--spring),box-shadow .3s,filter .3s;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(255,255,255,.22) 20%,rgba(0,0,0,.18) 48%,rgba(0,0,0,.58) 94%),linear-gradient(180deg,var(--spine,#333),var(--spine2,#111));box-shadow:inset 4px 0 6px rgba(255,255,255,.28),inset -6px 0 8px rgba(0,0,0,.55),6px 3px 8px rgba(0,0,0,.5)}
+.spine::before{content:"";position:absolute;top:3px;bottom:3px;left:2px;width:4px;background:repeating-linear-gradient(180deg,#fff8e6 0 2px,#d9c9a3 2px 3px);border-right:1.5px solid rgba(0,0,0,.55);opacity:.9;pointer-events:none;z-index:2}
+.spine .bookThumb{position:relative;width:38px;height:38px;flex:none;border:2.5px solid #141414;background:linear-gradient(145deg,var(--label,#ffcf3f),var(--spine,#333));display:grid;place-items:center;overflow:hidden;box-shadow:2px 2px 0 rgba(0,0,0,.55);pointer-events:none}
+.spine .bookThumb b{font-size:13px;letter-spacing:.02em;color:#141414;text-shadow:1px 1px 0 rgba(255,255,255,.65)}
+.spine .bookThumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.spine .bookLabel{flex:1;min-height:0;width:100%;margin-top:5px;display:flex;flex-direction:row-reverse;justify-content:center;gap:5px;overflow:hidden;text-shadow:1px 1px 0 #141414;pointer-events:none}
+.spine .bookLabel span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:9.5px;line-height:1;letter-spacing:.04em;max-height:70px;overflow:hidden}
+.spine .bookLabel .blTitle{opacity:.92;font-size:8.5px}
+.spine .bookBand{flex:none;width:calc(100% + 6px);margin:3px -3px 0;height:15px;background:var(--yellow);border-top:2.5px solid #141414;display:grid;place-items:center;font:900 8.5px ui-monospace,monospace;letter-spacing:.14em;color:#141414;pointer-events:none}
+.spine:hover,.spine:focus-visible{transform:rotateY(-3deg) translateY(-12px) scale(1.04);filter:brightness(1.12);box-shadow:inset 4px 0 6px rgba(255,255,255,.3),inset -6px 0 8px rgba(0,0,0,.5),11px 12px 15px rgba(0,0,0,.55);z-index:3}
+.spine.on{transform:rotateY(4deg) translateY(-13px) scale(1.05);outline:3px solid var(--yellow);outline-offset:-3px;filter:brightness(1.14);box-shadow:inset 4px 0 6px rgba(255,255,255,.35),inset -6px 0 8px rgba(0,0,0,.45),12px 15px 18px rgba(0,0,0,.6);z-index:4}
 .spine.hide{display:none}
 #stage{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-width:0;position:relative}
 .burstDeco{position:absolute;font-weight:900;color:var(--blue);opacity:.9;pointer-events:none;user-select:none}
@@ -225,7 +231,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
 .helpCard td{padding:7px 4px;border-bottom:2px dashed rgba(20,20,20,.25)}
 .helpCard td:first-child{font-family:ui-monospace,monospace;font-weight:900;white-space:nowrap;width:110px}
 #helpClose{margin-top:16px;width:100%;background:var(--red);color:#fff;border:var(--bd);box-shadow:4px 4px 0 #141414;padding:11px;font-weight:900;cursor:pointer}
-@media(min-width:901px){#deck{width:min(52vh,90%)}#tracks{max-height:218px}.spine{flex-basis:64px;max-width:74px;font-size:10px}}
+@media(min-width:901px){#deck{width:min(52vh,90%)}#tracks{max-height:218px}#rail{justify-content:center}.spine{flex-basis:64px}}
 @media(max-width:900px){
  #app{grid-template-rows:auto minmax(0,1fr) auto}
  header{gap:7px;padding:10px 12px 6px}
@@ -249,10 +255,14 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
  .track{padding:7px 8px}
  #audioWrap{aspect-ratio:16/6}
  #viz{height:26px}
- #rail{order:3;flex:none;height:118px;gap:5px;padding:14px 8px 12px;justify-content:flex-start;-webkit-overflow-scrolling:touch}
- .spine{flex:0 0 40px;height:92px;font-size:9px;padding:12px 2px}
- .spine:hover,.spine:focus-visible{transform:rotateY(-4deg) translateY(-10px)}
- .spine.on{transform:rotateY(6deg) translateY(-14px) scale(1.06)}
+ #shelfWrap{order:3;flex:none}
+ #rail{height:154px;gap:5px;padding:19px 8px 11px;-webkit-overflow-scrolling:touch}
+ .spine{flex:0 0 56px;height:124px;padding-top:4px}
+ .spine .bookThumb{width:34px;height:34px}
+ .spine .bookLabel span{max-height:68px;font-size:8.5px}
+ .spine .bookLabel .blTitle{font-size:7.5px}
+ .spine:hover,.spine:focus-visible{transform:rotateY(-3deg) translateY(-9px)}
+ .spine.on{transform:rotateY(4deg) translateY(-10px) scale(1.05)}
  footer{display:none}
  footer span:last-child{display:none}
  .controls{gap:20px;margin:12px 0 14px}
@@ -269,8 +279,16 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
  h1{font-size:21px}
  #tracks{max-height:100px}
  #audioWrap{aspect-ratio:16/5}
- #rail{grid-column:1/-1;grid-row:2;height:88px;padding-top:12px}
- .spine{height:64px}
+ #shelfWrap{grid-column:1/-1;grid-row:2}
+ .shelfLabel{padding-bottom:3px;font-size:9px}
+ #rail{height:114px;padding:14px 8px 9px}
+ .spine{flex-basis:50px;height:92px;padding-top:3px}
+ .spine .bookThumb{width:26px;height:26px}
+ .spine .bookThumb b{font-size:10px}
+ .spine .bookLabel{margin-top:3px;gap:3px}
+ .spine .bookLabel span{max-height:48px;font-size:7.5px}
+ .spine .bookLabel .blTitle{display:none}
+ .spine .bookBand{height:12px;font-size:7.5px}
  header{padding:7px 12px 3px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -297,7 +315,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px calc(20px
   <div class="booth"><b>●</b> BOOTH 1 | BEBAS<br>BOGOR, ID</div>
  </header>
  <main>
-  <nav id="rail" aria-label="Rak album"></nav>
+  <div id="shelfWrap"><div class="shelfLabel"><span>RAK BUKU ALBUM</span><span class="jp">本棚</span><span class="hint">GESER → · KETUK BUKUNYA</span></div><nav id="rail" aria-label="Rak album"></nav></div>
   <section id="stage" aria-label="Panggung dengar">
    <span class="burstDeco" style="top:2%;left:4%;font-size:22px;transform:rotate(-12deg)">キラッ!</span>
    <span class="burstDeco" style="bottom:6%;right:3%;font-size:19px;color:var(--red);transform:rotate(9deg)">ドン!</span>
@@ -450,8 +468,21 @@ function stats(){
 }
 function addSpine(a,i){
  const b=document.createElement("button");
- b.className="spine";b.style.setProperty("--spine",a.spine);if(a.cover)b.style.setProperty("--coverImg",`url("${a.cover}")`);
- b.innerHTML=`<span class="bookBand"></span><span class="bookLabel"></span>`;b.querySelector(".bookLabel").textContent=`${a.artist} — ${a.title}`;b.title=`${a.artist} · ${a.title} (${a.year})`;
+ b.className="spine";b.style.setProperty("--spine",a.spine||"#333");b.style.setProperty("--spine2",(a.bg&&a.bg[1])||"#111");b.style.setProperty("--label",a.label||"#ffcf3f");
+ const initials=(a.artist||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+ const thumb=a.cover?a.cover.replace("600x600bb","200x200bb"):"";
+ b.innerHTML=`<span class="bookThumb"><b></b>${thumb?`<img alt="" loading="lazy" decoding="async">`:""}</span><span class="bookLabel"></span><span class="bookBand"></span>`;
+ b.querySelector(".bookThumb b").textContent=initials;
+ const img=b.querySelector(".bookThumb img");
+ if(img){img.onerror=()=>img.remove();img.src=thumb}
+ const SHORT={"Hit Me Hard and Soft":"Hit Me Hard","Random Access Memories":"Random Access","Future Nostalgia":"Future Nost.","I Don't Know What I'm Doing":"I Don\u2019t Know","Classical Sampler":"Classical","Josh Woodward Selection":"Selection","Something EP":"Something"};
+ const shortArtist={"Michael Jackson":"Michael J.","Arctic Monkeys":"Arctic M.","Broke For Free":"Broke Free","Kevin MacLeod":"K. MacLeod","Josh Woodward":"J. Woodward"};
+ const lab=b.querySelector(".bookLabel");
+ lab.innerHTML=`<span class="blArtist"></span><span class="blTitle"></span>`;
+ lab.querySelector(".blArtist").textContent=shortArtist[a.artist]||a.artist;
+ lab.querySelector(".blTitle").textContent=SHORT[a.title]||a.title;
+ b.querySelector(".bookBand").textContent=a.year||"★";
+ b.title=`${a.artist} · ${a.title} (${a.year})`;
  b.setAttribute("aria-label",`Pilih album ${a.title} oleh ${a.artist}`);
  b.onclick=()=>{sharedCover(b);sfxAt("ズバッ!",b);select(i,0,true)};
  rail.appendChild(b);
@@ -462,7 +493,7 @@ if(!RM){
  rail.addEventListener("pointermove",e=>{
   const b=e.target.closest(".spine");if(!b)return;
   const r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
-  b.style.transform=`rotateY(${px*26}deg) rotateX(${-py*10}deg) translateY(-18px) scale(1.05)`;
+  b.style.transform=`rotateY(${px*20}deg) rotateX(${-py*7}deg) translateY(-12px) scale(1.04)`;
  });
  rail.addEventListener("pointerout",e=>{const b=e.target.closest(".spine");if(b)b.style.transform=""});
  rail.addEventListener("scroll",()=>{const on=rail.querySelector(".spine.on");if(on)on.style.transform=""},{passive:true});
@@ -1103,5 +1134,6 @@ fetch("api/albums.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.js
 </script>
 <!-- putar-v9-audio-first-antrean-pwa-native -->
 <!-- putar-v10-cari-ytmusic-rak-buku-3d -->
+<!-- putar-v11-buku-bener-audit-bug -->
 </body>
 </html>
