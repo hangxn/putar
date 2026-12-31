@@ -8,11 +8,11 @@ Live: https://hangxn.github.io/putar/
 
 ## Dua katalog
 
-- **FULL ★** (default): 6 album, 66 lagu **utuh** bebas lisensi Creative
+- **▶ YOUTUBE** (default): 10 album ikonik, 119 lagu **full** dari video
+  resmi YouTube (channel artis/VEVO/Topic), diputar lewat YouTube IFrame
+  API. Iklan bisa muncul sesuai kebijakan YouTube.
+- **FULL ★ BEBAS**: 6 album, 66 lagu **utuh** bebas lisensi Creative
   Commons dari Internet Archive, tanpa iklan, lewat API Musik hangxn di bawah.
-- **TERKENAL**: 10 album ikonik, 119 lagu, pratinjau resmi 30 detik tanpa
-  iklan dari katalog Apple/iTunes — bukan lagu penuh, karena sumber legal
-  lagu penuh album komersial butuh langganan layanan streaming.
 
 Lirik karaoke sinkron dari LRCLIB bila tersedia (album terkenal: 115 lagu
 ber-lirik sinkron, 4 instrumental; katalog bebas lisensi kebanyakan

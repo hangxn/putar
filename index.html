@@ -106,6 +106,11 @@ h1{font-size:clamp(30px,4.2vw,52px);line-height:.98;font-weight:900;letter-spaci
 #audioWrap .eqBig{position:absolute;right:12px;bottom:10px;display:flex;gap:3px;align-items:flex-end;height:26px}
 #audioWrap .eqBig i{width:6px;background:#fff;border:1.5px solid #141414;height:20%}
 #audioWrap.playing .eqBig i{animation:vizb .5s ease-in-out infinite alternate}
+#yt{position:absolute;inset:0;display:none;background:#000}
+#yt iframe{width:100%;height:100%;border:0;display:block}
+#audioWrap.ytMode #yt{display:block}
+#audioWrap.ytMode #playerArt,#audioWrap.ytMode .eqBig{display:none}
+#audioWrap .pvBadge{pointer-events:none;z-index:2}
 #lyricsBox{max-height:300px;overflow-y:auto;scrollbar-width:thin;padding:6px 4px;scroll-behavior:smooth}
 .lyrLine{padding:7px 10px;font-weight:800;font-size:15px;line-height:1.45;color:#777;border:2px solid transparent;cursor:pointer;transition:all .25s var(--spring)}
 .lyrLine:hover{color:var(--ink);background:var(--paper)}
@@ -238,8 +243,8 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;bord
   <div class="spacer"></div>
   <input id="search" type="search" placeholder="Cari album / artis" aria-label="Cari album">
   <nav class="pill" aria-label="Navigasi">
-   <button class="on" id="tabFull">FULL ★</button>
-   <button id="tabFamous">TERKENAL</button>
+   <button class="on" id="tabFamous">▶ YOUTUBE</button>
+   <button id="tabFull">FULL ★ BEBAS</button>
    <button id="tabShelf">RAK</button>
    <button id="tabBag">TAS <span id="bagCount">0</span></button>
   </nav>
@@ -277,8 +282,8 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;bord
    </div>
    <div class="card"><h2><span id="trackHead">DAFTAR LAGU</span><button id="favToggle" aria-pressed="false">♥ FAVORIT</button></h2><div id="tracks"></div></div>
    <div class="card" id="playerCard">
-    <h2 id="playerHead">PEMUTAR — FULL BEBAS LISENSI ★</h2>
-    <div id="audioWrap"><img id="playerArt" alt="Sampul album yang diputar"><span class="pvBadge" id="pvBadge">FULL · BEBAS LISENSI</span><span class="eqBig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <h2 id="playerHead">PEMUTAR — YOUTUBE FULL ★</h2>
+    <div id="audioWrap" class="ytMode"><div id="yt"></div><img id="playerArt" alt="Sampul album yang diputar"><span class="pvBadge" id="pvBadge">FULL · YOUTUBE</span><span class="eqBig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
     <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
     <div class="now"><small id="nowIdx"></small> <span id="nowTitle"></span></div>
     <div id="viz" aria-hidden="true"></div>
@@ -332,12 +337,12 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:9px 20px;bord
  </div>
 </div>
 <script>
-const ALBUMS=[{"artist":"Linkin Park","title":"Meteora","genre":"Alternative","year":2003,"price":"$32","dur":"37 MENIT","vinyl":"#17171c","label":"#c8b48a","spine":"#4a3b28","bg":["#6b543a","#2c2620","#8a6f4d"],"tracks":[["Foreword","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/b6/03/67b603ca-8175-9fab-6551-b8967b43feae/mzaf_3980300131583230853.plus.aac.p.m4a",13],["Don't Stay","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/e7/14/a5e714f6-fd2e-60af-e478-0a7ac90ddbcf/mzaf_483223277159865400.plus.aac.p.m4a",188],["Somewhere I Belong","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/10/0e/47100e1b-b0db-71fa-2f39-696e426fbb89/mzaf_7058591662502688720.plus.aac.p.m4a",214],["Lying from You","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ca/58/28/ca5828d0-f539-ebf3-f7ff-867401fd12f7/mzaf_15182227817791677756.plus.aac.p.m4a",175],["Hit the Floor","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/36/46/e5364698-5046-f050-5802-160bf72d508a/mzaf_2316612439574002338.plus.aac.p.m4a",164],["Easier to Run","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/6d/6c/176d6c83-5ed2-7cf7-4e54-5899305c260a/mzaf_1065688418443414726.plus.aac.p.m4a",204],["Faint","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0c/e5/03/0ce50328-0a6b-cb85-5393-0807999be481/mzaf_2560588539705886086.plus.aac.p.m4a",162],["Figure.09","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/d9/a5/41d9a55d-d67b-5526-e2a4-231d66dba63a/mzaf_12120682393563586030.plus.aac.p.m4a",198],["Breaking the Habit","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/85/94/fc/8594fcfd-7c9b-eb5e-4b6c-269ced015637/mzaf_15323864155724477985.plus.aac.p.m4a",196],["From the Inside","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/65/ba/9165ba64-e456-2e5f-ace0-5574d56f4c4e/mzaf_14755078310670291090.plus.aac.p.m4a",176],["Nobody's Listening","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/6d/76/956d76f1-d6ad-5fef-db59-073b1044411d/mzaf_17749427540002650424.plus.aac.p.m4a",179],["Session","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ca/ab/4c/caab4c72-ce3b-e18d-0843-b28124853b28/mzaf_5501298303821006186.plus.aac.p.m4a",145],["Numb","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/dc/45/93dc455c-483f-8931-ef2e-cec30e2ed4bb/mzaf_3013383482601094146.plus.aac.p.m4a",188]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dd/7d/72/dd7d7259-d27f-5b3e-ce64-9e304d2cb40f/dj.rxzrauer.jpg/600x600bb.jpg"},{"artist":"Billie Eilish","title":"Hit Me Hard and Soft","genre":"Alt Pop","year":2024,"price":"$34","dur":"44 MENIT","vinyl":"#123a6e","label":"#7fc4e8","spine":"#0e3a5c","bg":["#0d4d7a","#06263f","#1b7fae"],"tracks":[["Skinny","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/95/03/c79503d2-84f3-94e6-6d46-935dfd08a260/mzaf_755778634165222126.plus.aac.p.m4a",220],["Lunch","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/3e/43/9d3e43aa-682a-7979-8547-d339956c409b/mzaf_710286407585135494.plus.aac.p.m4a",180],["Chihiro","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/30/41/6b/30416b6a-a895-a8e5-0b92-6206fff0bb0a/mzaf_12575392156288065852.plus.aac.p.m4a",303],["Birds of a Feather","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/31/d3/3431d34e-847f-5d66-df83-0bce688d997e/mzaf_18106743962423782018.plus.aac.p.m4a",210],["Wildflower","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/c3/e8/dec3e884-7237-9622-718a-12c5f48c5ca2/mzaf_3134455671785145822.plus.aac.p.m4a",261],["The Greatest","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/0c/fb/c50cfb87-edea-6dc2-3c10-7dcfe197cb79/mzaf_14709844062419179914.plus.aac.p.m4a",294],["L'Amour de Ma Vie","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1d/d9/1f/1dd91f91-cbd2-87de-643d-e450e839ee2d/mzaf_10919437608751775820.plus.aac.p.m4a",334],["The Diner","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/43/86/c34386c6-b8aa-f541-120c-30c79b7d24ba/mzaf_15168894892162804729.plus.aac.p.m4a",186],["Bittersuite","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/3f/a6/db3fa631-1269-a18f-6c30-679b08c4bfaf/mzaf_7586363902071311177.plus.aac.p.m4a",298],["Blue","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/55/12/29551211-8ee4-c75f-3cbe-95c1a7eaa6fe/mzaf_15864137434256663479.plus.aac.p.m4a",343]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600bb.jpg"},{"artist":"Michael Jackson","title":"Thriller","genre":"Pop","year":1982,"price":"$38","dur":"42 MENIT","vinyl":"#141416","label":"#e8e3d5","spine":"#7a1622","bg":["#8c1d2f","#2b0d14","#c94f5e"],"tracks":[["Wanna Be Startin' Somethin'","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/9a/e4/819ae4ff-12b7-35c4-6fca-2923fb16852c/mzaf_10788836398273150393.plus.aac.p.m4a",363],["Baby Be Mine","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/9c/8b/b39c8b6b-7a9f-8944-25c2-1348eaadeaac/mzaf_2663676543764471086.plus.aac.p.m4a",260],["The Girl Is Mine","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/38/1e/2d381e88-68e9-2bb9-7b00-d0c6366f8db6/mzaf_12594152365957446372.plus.aac.p.m4a",222],["Thriller","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/8c/cb/588ccb9a-ab79-4a38-43b5-d4c24ea42859/mzaf_2083607504726567992.plus.aac.p.m4a",359],["Beat It","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/cd/46/88cd46bd-dba7-1dc2-a63b-e8c111ac4fc3/mzaf_4042555053237612653.plus.aac.p.m4a",258],["Billie Jean","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/bc/8a/dcbc8a3e-4ce1-c00d-cc02-eda2212053c7/mzaf_8347559338388601510.plus.aac.p.m4a",294],["Human Nature","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/4c/2a/ba4c2a0a-18ff-1350-4ec6-c4e75e053600/mzaf_9049310839196982005.plus.aac.p.m4a",246],["P.Y.T. (Pretty Young Thing)","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/b4/24/b4b42455-0fcc-7e16-52ad-f896de9bc88d/mzaf_14227056241100382943.plus.aac.p.m4a",238],["The Lady in My Life","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/1d/f9/c11df9ff-ae6a-7c39-9102-62e0b83b14b4/mzaf_10649929995235674377.plus.aac.p.m4a",298]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/4f/fd/324ffda2-9e51-8f6a-0c2d-c6fd2b41ac55/074643811224.jpg/600x600bb.jpg"},{"artist":"Daft Punk","title":"Random Access Memories","genre":"Electronic","year":2013,"price":"$36","dur":"74 MENIT","vinyl":"#1c1a14","label":"#e8c96a","spine":"#8a6d1f","bg":["#a8842c","#3a2f10","#e0b84f"],"tracks":[["Give Life Back to Music","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/20/87/f12087fe-44df-d6fa-9fc6-5cd87d56cfef/mzaf_17737854447914578103.plus.aac.p.m4a",274],["The Game of Love","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/68/74/696874eb-0abc-b92b-56a2-c78c4a7113aa/mzaf_17278107372138790000.plus.aac.p.m4a",322],["Giorgio by Moroder","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/06/62/df066260-84b2-afd6-8ac2-42ce1db00900/mzaf_7704112998481229652.plus.aac.p.m4a",545],["Within","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/78/88/fa7888a1-34dd-b775-f49e-f74c092da621/mzaf_8383593994878622113.plus.aac.p.m4a",229],["Instant Crush","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/1e/c2/dc1ec21b-96a0-470c-ee89-2b09346fa847/mzaf_7827098614541126525.plus.aac.p.m4a",338],["Lose Yourself to Dance","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/77/0c/3b770ccc-3d91-5ed4-7b6c-44ff48393fdd/mzaf_1731026751738920688.plus.aac.p.m4a",354],["Touch","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/78/fa/4478fa21-d200-f145-bafd-cf0691457450/mzaf_1310753099376776142.plus.aac.p.m4a",499],["Get Lucky","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/a5/85/57a585aa-f1bc-7619-881b-f8a04a5541d5/mzaf_6906185026678279401.plus.aac.p.m4a",370],["Beyond","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/e4/7d/88e47d2d-501f-648f-f9ad-bb0ace6acb97/mzaf_13983793705772739593.plus.aac.p.m4a",290],["Motherboard","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/8f/23/188f23d9-6359-4fc3-64ac-c40e46bd7aa1/mzaf_4556869175161348282.plus.aac.p.m4a",342],["Fragments of Time","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/2a/d0/422ad0eb-bb99-6ebd-e6bf-6045f89d89a4/mzaf_13969108765622694970.plus.aac.p.m4a",280],["Doin' It Right","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/63/5a/c0635a54-12e9-ea08-7a4d-3b8cc8ce4056/mzaf_7757912861192311635.plus.aac.p.m4a",251],["Contact","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/cf/81/76cf819a-4621-641f-8aa2-06fb835ccf2c/mzaf_12341795345768680877.plus.aac.p.m4a",381]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg"},{"artist":"Arctic Monkeys","title":"AM","genre":"Indie Rock","year":2013,"price":"$30","dur":"42 MENIT","vinyl":"#101012","label":"#f0ead8","spine":"#1d1d22","bg":["#3a3a42","#101014","#6e6e7a"],"tracks":[["Do I Wanna Know?","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/cb/ba/71cbbaa1-016b-0e73-dfc2-9f4ede9ddfc0/mzaf_16266777024198047150.plus.aac.p.m4a",272],["R U Mine?","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/80/9f/6f809f2b-b960-90c1-f618-4e1d1fec11fa/mzaf_3957424487272184184.plus.aac.p.m4a",202],["One for the Road","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/18/f7/a018f738-6882-74ab-d985-65190d39fe7b/mzaf_14184526855571769887.plus.aac.p.m4a",206],["Arabella","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/2c/64/f42c647f-a3b8-424f-e599-9160ac4231f8/mzaf_6009683166111527253.plus.aac.p.m4a",207],["I Want It All","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/b5/85/ffb585dd-6914-f89d-d846-37dbd86739da/mzaf_4640195351415956621.plus.aac.p.m4a",184],["No. 1 Party Anthem","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/32/b4/ea32b4ce-8211-8e63-024e-cf18c42e2eda/mzaf_15252909301723072031.plus.aac.p.m4a",243],["Mad Sounds","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/80/08/16800801-a4e9-88a7-b47e-fbda4f32c019/mzaf_17180884112572112895.plus.aac.p.m4a",215],["Fireside","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/39/4a/48394aaf-216c-a760-b5fd-31a5a56a7975/mzaf_6127933094081028655.plus.aac.p.m4a",181],["Why'd You Only Call Me When You're High?","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/0a/62/820a62a1-a210-6c6d-6a3f-ec39294b32a4/mzaf_12218643389409810677.plus.aac.p.m4a",161],["Snap Out of It","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8b/f7/57/8bf757a5-26c6-a66e-fdfe-7ca271e09646/mzaf_2399808092218944871.plus.aac.p.m4a",193],["Knee Socks","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/85/51/e0855198-d284-738d-98f1-3699ab97c0a7/mzaf_8363209069003571680.plus.aac.p.m4a",258],["I Wanna Be Yours","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8b/0c/df/8b0cdfe6-f619-1ab0-366a-73be84c04dec/mzaf_14055369509528206797.plus.aac.p.m4a",184]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/9c/b5/699cb5d6-115c-ff73-9d26-e57ea4350d72/887828031795.png/600x600bb.jpg"},{"artist":"The Weeknd","title":"After Hours","genre":"R&B","year":2020,"price":"$33","dur":"56 MENIT","vinyl":"#5c0f16","label":"#e8452c","spine":"#8c1420","bg":["#a01824","#2c050a","#e8452c"],"tracks":[["Alone Again","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/67/9a/bc679ad2-1e1f-8768-2ed6-50cd25096531/mzaf_4457989875337295486.plus.aac.p.m4a",250],["Too Late","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/09/83/5b0983be-40ac-112e-7252-8d5d5a8785e4/mzaf_13211230129524725527.plus.aac.p.m4a",240],["Hardest to Love","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f1/83/cb/f183cb55-0586-c9f2-ed5e-103a1dc83c03/mzaf_7367814591140676657.plus.aac.p.m4a",211],["Scared to Live","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/4d/b7/c04db72a-0027-5643-e321-f39f718f9e97/mzaf_5251157666951368335.plus.aac.p.m4a",191],["Snowchild","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/07/93/3f0793c4-a48f-29e8-0d79-3528909653fc/mzaf_11213449281319631854.plus.aac.p.m4a",247],["Escape from LA","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/f7/26/78f726e7-9cdc-840c-c1b4-11f9b41d5d88/mzaf_10330046187604993158.plus.aac.p.m4a",356],["Heartless","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/70/14/79/701479a4-bdb2-f415-ff6a-b3233d26f733/mzaf_13658083032622956283.plus.aac.p.m4a",198],["Faith","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/7d/78/737d783c-0bac-0085-f906-2c0473ca2a4a/mzaf_15287998063671981131.plus.aac.p.m4a",283],["Blinding Lights","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/c5/03/0cc503b5-9299-b207-a13c-ba5358733c56/mzaf_18217607061023109918.plus.aac.p.m4a",200],["In Your Eyes","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c4/f8/f2/c4f8f2e2-9db0-093d-c03b-bfa6cbf663cb/mzaf_3724293200696761935.plus.aac.p.m4a",238],["Save Your Tears","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/0d/dc/090ddcdb-d1f2-7dea-4c85-6b9c6f98e4e5/mzaf_10081960992656977424.plus.aac.p.m4a",216],["Repeat After Me (Interlude)","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/03/90/4a/03904a54-f875-d32c-c903-55637af8e5d8/mzaf_2629748706143420510.plus.aac.p.m4a",196],["After Hours","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/c1/c7/77c1c7dd-0a25-932e-a15e-e73e333e9672/mzaf_5894519604259432400.plus.aac.p.m4a",361],["Until I Bleed Out","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/fa/f7/86faf792-9f23-62d0-cbf1-35866885836a/mzaf_7054857112750660382.plus.aac.p.m4a",190]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/b9/fe/2bb9fef5-d7f3-8345-25a9-db0e79fde4e4/20UMGIM11048.rgb.jpg/600x600bb.jpg"},{"artist":"Dua Lipa","title":"Future Nostalgia","genre":"Dance Pop","year":2020,"price":"$31","dur":"37 MENIT","vinyl":"#d94f8e","label":"#ffd3e6","spine":"#c23a78","bg":["#e05c9c","#4a1030","#7a5ce0"],"tracks":[["Future Nostalgia","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/44/55/0d4455b1-2459-36f8-86b4-80ade28df788/mzaf_17454932141260512310.plus.aac.p.m4a",185],["Don't Start Now","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e3/ca/e9/e3cae938-e700-8269-4d12-76baece91013/mzaf_15342367971406072290.plus.aac.p.m4a",183],["Cool","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/01/66/e0/0166e018-8e9a-b7ff-f852-254eb5ff39bb/mzaf_12904833308174422942.plus.aac.p.m4a",210],["Physical","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/45/78/874578c1-d683-d1e6-00e4-08848279fa3a/mzaf_17519393520049027931.plus.aac.p.m4a",194],["Levitating","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/dc/4d/59dc4dda-93ff-8f1c-c536-f005f6ea6af5/mzaf_3066686759813252385.plus.aac.p.m4a",204],["Pretty Please","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/26/5d/0f265da6-6705-dfd9-3b42-e80db9672cbc/mzaf_1500365226068028946.plus.aac.p.m4a",195],["Hallucinate","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/d0/03/a6d00338-e931-3051-1f20-401bc02a6c26/mzaf_17950841898190837535.plus.aac.p.m4a",209],["Love Again","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/bb/b9/f6bbb9fa-b879-4354-b11f-f785e4bb69d2/mzaf_18323733844470528436.plus.aac.p.m4a",258],["Break My Heart","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/85/14/2e/85142ebb-ed20-bf03-4ff9-5f714d455ebc/mzaf_14831238686541567886.plus.aac.p.m4a",222],["Good in Bed","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/d4/74/45d474fa-98f3-153b-91f8-8f4a50115822/mzaf_15758497667723437282.plus.aac.p.m4a",219],["Boys Will Be Boys","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/d2/9b/7bd29bc9-8454-0afe-3b69-23c3e80867f9/mzaf_8504463204627668273.plus.aac.p.m4a",166]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6c/11/d6/6c11d681-aa3a-d59e-4c2e-f77e181026ab/190295092665.jpg/600x600bb.jpg"},{"artist":"Nirvana","title":"Nevermind","genre":"Grunge","year":1991,"price":"$29","dur":"49 MENIT","vinyl":"#12262e","label":"#9fd4e0","spine":"#175263","bg":["#1b6a80","#082830","#3fa8bf"],"tracks":[["Smells Like Teen Spirit","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/49/4e/65494e02-b6d3-26d8-6b0c-9bd98dcf4d5d/mzaf_7665413316386155700.plus.aac.p.m4a",301],["In Bloom","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/ca/8a/88ca8a9f-831c-b455-fdaa-f24e7bbe84f8/mzaf_7200097641492539486.plus.aac.p.m4a",255],["Come As You Are","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/55/17/88551793-f12c-c809-2657-bea5256c7aa0/mzaf_4166033993768096448.plus.aac.p.m4a",219],["Breed","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/50/66/56506651-6799-6452-fe7c-5461d388b71c/mzaf_640409494128433896.plus.aac.p.m4a",184],["Lithium","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/26/3a/10263abf-e10b-1b19-282f-2cfe1e160bb0/mzaf_13537127778296504562.plus.aac.p.m4a",257],["Polly","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/0b/87/5b0b8701-b7f3-a8e6-4940-de86a5bf9245/mzaf_7743924693910666459.plus.aac.p.m4a",177],["Territorial Pissings","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/23/01/bf2301dd-33fb-6938-dd7c-e1bb96e7bb72/mzaf_4708219920098301783.plus.aac.p.m4a",143],["Drain You","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/92/11/0b/92110bb1-3412-8819-cc91-72ef7a24b221/mzaf_7218167161077612123.plus.aac.p.m4a",224],["Lounge Act","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/c2/39/9ac239ee-076f-37fa-032b-211354a4d792/mzaf_9918168809277489977.plus.aac.p.m4a",157],["Stay Away","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/04/9e/68049ef3-f6fb-b444-78cc-ed4a5e4fdd82/mzaf_11423533045884058284.plus.aac.p.m4a",212],["On a Plain","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3d/80/2f/3d802f94-7206-caca-1338-520e0ed9ba90/mzaf_14682969157588617929.plus.aac.p.m4a",196],["Something in the Way","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/e0/94/a4e09484-97a9-1759-0586-30fdc97e7bc9/mzaf_6296980968696163428.plus.aac.p.m4a",232],["Endless, Nameless","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/0b/24/dc0b2462-b21b-efaa-0d7e-48d2be4a991c/mzaf_7394089891865948818.plus.aac.p.m4a",403]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/fd/b9/95fdb9b2-6d2b-92a6-97f2-51c1a6d77f1a/00602527874609.rgb.jpg/600x600bb.jpg"},{"artist":"Adele","title":"25","genre":"Soul Pop","year":2015,"price":"$30","dur":"48 MENIT","vinyl":"#201a16","label":"#d8c8b0","spine":"#5c4a38","bg":["#7a6248","#2a2018","#b09468"],"tracks":[["Hello","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/7e/9d/107e9dc0-c13b-eace-2486-84a3c694b075/mzaf_6267923862748965591.plus.aac.p.m4a",296],["Send My Love (To Your New Lover)","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/78/ac/a878acab-3521-d480-1e9b-7c340988fcde/mzaf_2543120675258451649.plus.aac.p.m4a",223],["I Miss You","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/9a/25/a99a2546-5c91-4fe5-c2c1-4b38b908a298/mzaf_4234649315063038392.plus.aac.p.m4a",349],["When We Were Young","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/be/04/d1/be04d191-023c-411e-7601-f5809d74ba84/mzaf_674429680158000018.plus.aac.p.m4a",291],["Remedy","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/25/f0/95/25f095b1-6d2e-dcb8-9128-3c0bce9507c5/mzaf_361725944982890311.plus.aac.p.m4a",245],["Water Under the Bridge","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/71/36/ae7136f1-3ca0-135c-cff1-1356d1fd1403/mzaf_15524745611386956421.plus.aac.p.m4a",240],["River Lea","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/d2/fb/02d2fbb6-3c7a-5970-e8f4-1ffab4e5eac8/mzaf_10904379982391072785.plus.aac.p.m4a",225],["Love in the Dark","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3b/9b/81/3b9b81f4-102f-277a-6bac-3dfd7a66d09c/mzaf_9349188022356596274.plus.aac.p.m4a",286],["Million Years Ago","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/cf/c1/bfcfc158-e592-48df-e917-d8490d61ef13/mzaf_16903946569116823432.plus.aac.p.m4a",227],["All I Ask","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/e0/37/dae037b6-c654-2a21-5009-94fa4c0be566/mzaf_17504062358216573228.plus.aac.p.m4a",272],["Sweetest Devotion","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/1e/66/271e66f8-47b8-0c11-bf40-0ab270788932/mzaf_1798452203101298989.plus.aac.p.m4a",252]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/08/8c/24/088c2405-2e33-801b-5c38-e967f2c01e69/191404113974.png/600x600bb.jpg"},{"artist":"Tame Impala","title":"Currents","genre":"Psychedelic","year":2015,"price":"$32","dur":"51 MENIT","vinyl":"#3a1c5c","label":"#c9a0e8","spine":"#5c2c8c","bg":["#6e3aa8","#241040","#e07a3a"],"tracks":[["Let It Happen","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/68/1f/77681ffc-56e6-813c-e1bc-d94a9b5893c1/mzaf_570579359857462588.plus.aac.p.m4a",467],["Nangs","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/10/4f/52104f29-6ed3-86c5-a637-9b8831b53929/mzaf_9597696046563623581.plus.aac.p.m4a",108],["The Moment","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/d7/5b/6bd75b1c-fd09-1498-ad3f-232feb47b2d1/mzaf_6343127270446960346.plus.aac.p.m4a",255],["Yes I'm Changing","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/2d/85/6c2d8590-7cc3-b805-ef00-590c45c44cbd/mzaf_9551388339365687998.plus.aac.p.m4a",271],["Eventually","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/3d/94/b53d94cc-50ce-f392-3084-d2959d0fa5bd/mzaf_6442612610758366337.plus.aac.p.m4a",319],["Gossip","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/05/9c/3b059c0b-e65a-f8e5-a7c2-dff8a4f9a498/mzaf_1814041890887427526.plus.aac.p.m4a",55],["The Less I Know the Better","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/2a/2a/5d2a2a7c-a42f-901e-bbf7-d99c33323526/mzaf_5177778173802721769.plus.aac.p.m4a",219],["Past Life","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/06/ae/bf06ae7e-0e8a-d2c9-fd39-901062ed162d/mzaf_12716791539761852517.plus.aac.p.m4a",228],["Disciples","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/92/dd/f492dde0-2d9e-f7d1-7aed-b08b102dd74a/mzaf_8347831547755511862.plus.aac.p.m4a",108],["'Cause I'm a Man","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/b5/a8/43b5a8cb-4a87-23c3-a2ad-e7a0cfd52fbe/mzaf_6556857980573530209.plus.aac.p.m4a",242],["Reality in Motion","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/64/9e/77649e2b-387b-3040-9828-08e8b8f9242b/mzaf_2461232544264878946.plus.aac.p.m4a",253],["Love/Paranoia","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f3/7a/45/f37a45da-7706-4348-c050-5b88a20c5553/mzaf_12488790436967025253.plus.aac.p.m4a",186],["New Person, Same Old Mistakes","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/9b/44/559b443e-06b6-bc62-f3f7-5f21a37971b0/mzaf_16483469776306833254.plus.aac.p.m4a",362]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/600x600bb.jpg"}];
+const ALBUMS=[{"artist":"Linkin Park","title":"Meteora","genre":"Alternative","year":2003,"price":"$32","dur":"37 MENIT","vinyl":"#17171c","label":"#c8b48a","spine":"#4a3b28","bg":["#6b543a","#2c2620","#8a6f4d"],"tracks":[["Foreword","9dDXtllCa_A",13],["Don't Stay","qq1UEeS1a7c",188],["Somewhere I Belong","zsCD5XCu6CM",214],["Lying from You","_c3XfcyQ45w",175],["Hit the Floor","iYUK2-AMHlg",164],["Easier to Run","Br91hWUrmII",204],["Faint","LYU-8IFcDPw",162],["Figure.09","6dEAeCHQrBs",198],["Breaking the Habit","v2H4l9RpkwM",196],["From the Inside","YLHpvjrFpe0",176],["Nobody's Listening","raKxf5M30Qc",179],["Session","VWztwocVnZM",145],["Numb","kXYiU_JCYtU",188]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/dd/7d/72/dd7d7259-d27f-5b3e-ce64-9e304d2cb40f/dj.rxzrauer.jpg/600x600bb.jpg"},{"artist":"Billie Eilish","title":"Hit Me Hard and Soft","genre":"Alt Pop","year":2024,"price":"$34","dur":"44 MENIT","vinyl":"#123a6e","label":"#7fc4e8","spine":"#0e3a5c","bg":["#0d4d7a","#06263f","#1b7fae"],"tracks":[["Skinny","g6YSdMnCOCU",220],["Lunch","MB3VkzPdgLA",180],["Chihiro","BY_XwvKogC8",303],["Birds of a Feather","d5gf9dXbPi0",210],["Wildflower","l08Zw-RY__Q",261],["The Greatest","WkdQhfDRBKs",294],["L'Amour de Ma Vie","am5FI9DkO80",334],["The Diner","gDVw1l6QDOg",186],["Bittersuite","LmVw3u3SxoA",298],["Blue","_IjWFq1c5M4",343]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600bb.jpg"},{"artist":"Michael Jackson","title":"Thriller","genre":"Pop","year":1982,"price":"$38","dur":"42 MENIT","vinyl":"#141416","label":"#e8e3d5","spine":"#7a1622","bg":["#8c1d2f","#2b0d14","#c94f5e"],"tracks":[["Wanna Be Startin' Somethin'","1XMvPTFzgVU",363],["Baby Be Mine","O3tnOVideSo",260],["The Girl Is Mine","8GB9BULxZ8c",222],["Thriller","sOnqjkJTMaA",359],["Beat It","oRdxUFDoQe0",258],["Billie Jean","Zi_XLOBDo_Y",294],["Human Nature","ElN_4vUvTPs",246],["P.Y.T. (Pretty Young Thing)","1ZZQuj6htF4",238],["The Lady in My Life","cJLH5yXoqi8",298]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/4f/fd/324ffda2-9e51-8f6a-0c2d-c6fd2b41ac55/074643811224.jpg/600x600bb.jpg"},{"artist":"Daft Punk","title":"Random Access Memories","genre":"Electronic","year":2013,"price":"$36","dur":"74 MENIT","vinyl":"#1c1a14","label":"#e8c96a","spine":"#8a6d1f","bg":["#a8842c","#3a2f10","#e0b84f"],"tracks":[["Give Life Back to Music","IluRBvnYMoY",274],["The Game of Love","ajGKWk0auOc",322],["Giorgio by Moroder","zhl-Cs1-sG4",545],["Within","cuj__JnGWLg",229],["Instant Crush","a5uQMwRMHcs",338],["Lose Yourself to Dance","NF-kLy44Hls",354],["Touch","0Gkhol2Q1og",499],["Get Lucky","5NV6Rdv1a3I",370],["Beyond","3T0NqvdUiWI",290],["Motherboard","wz7YiQdNmZ8",342],["Fragments of Time","_ScM9pKlCfo",280],["Doin' It Right","LL-gyhZVvx0",251],["Contact","JI5noh4OyXc",381]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg"},{"artist":"Arctic Monkeys","title":"AM","genre":"Indie Rock","year":2013,"price":"$30","dur":"42 MENIT","vinyl":"#101012","label":"#f0ead8","spine":"#1d1d22","bg":["#3a3a42","#101014","#6e6e7a"],"tracks":[["Do I Wanna Know?","bpOSxM0rNPM",272],["R U Mine?","VQH8ZTgna3Q",202],["One for the Road","qN7gSMPQFss",206],["Arabella","Nj8r3qmOoZ8",207],["I Want It All","aNNExOnxxWA",184],["No. 1 Party Anthem","mGUjVbsYG6E",243],["Mad Sounds","up5DEICL_Q0",215],["Fireside","8-LewaeKejM",181],["Why'd You Only Call Me When You're High?","6366dxFf-Os",161],["Snap Out of It","H8tLS_NOWLs",193],["Knee Socks","lyO-Sveg6a8",258],["I Wanna Be Yours","nyuo9-OjNNg",184]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/9c/b5/699cb5d6-115c-ff73-9d26-e57ea4350d72/887828031795.png/600x600bb.jpg"},{"artist":"The Weeknd","title":"After Hours","genre":"R&B","year":2020,"price":"$33","dur":"56 MENIT","vinyl":"#5c0f16","label":"#e8452c","spine":"#8c1420","bg":["#a01824","#2c050a","#e8452c"],"tracks":[["Alone Again","JH398xAYpZA",250],["Too Late","Wh8DT09QCHI",240],["Hardest to Love","pM3nIOYF2W8",211],["Scared to Live","MzsU_sn2aIE",191],["Snowchild","UxPEFFHA4xw",247],["Escape from LA","vsARlcGW0jE",356],["Heartless","1DpH-icPpl0",198],["Faith","RcS_8-a-sMg",283],["Blinding Lights","4NRXx6U8ABQ",200],["In Your Eyes","dqRZDebPIGs",238],["Save Your Tears","XXYlFuWEuKI",216],["Repeat After Me (Interlude)","CE-Iy24NOTY",196],["After Hours","ygTZZpVkmKg",361],["Until I Bleed Out","i58MNnk6BhY",190]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/b9/fe/2bb9fef5-d7f3-8345-25a9-db0e79fde4e4/20UMGIM11048.rgb.jpg/600x600bb.jpg"},{"artist":"Dua Lipa","title":"Future Nostalgia","genre":"Dance Pop","year":2020,"price":"$31","dur":"37 MENIT","vinyl":"#d94f8e","label":"#ffd3e6","spine":"#c23a78","bg":["#e05c9c","#4a1030","#7a5ce0"],"tracks":[["Future Nostalgia","8EJ-vZyBzOQ",185],["Don't Start Now","oygrmJFKYZY",183],["Cool","uY8tAKDVxK8",210],["Physical","9HDEHj2yzew",194],["Levitating","TUVcZfQe-Kw",204],["Pretty Please","ylzhMn6MlVc",195],["Hallucinate","qcZ7e9EOQTY",209],["Love Again","BC19kwABFwc",258],["Break My Heart","Nj2U6rhnucI",222],["Good in Bed","bJKr_XQIALk",219],["Boys Will Be Boys","k0QWX2M7W7M",166]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6c/11/d6/6c11d681-aa3a-d59e-4c2e-f77e181026ab/190295092665.jpg/600x600bb.jpg"},{"artist":"Nirvana","title":"Nevermind","genre":"Grunge","year":1991,"price":"$29","dur":"49 MENIT","vinyl":"#12262e","label":"#9fd4e0","spine":"#175263","bg":["#1b6a80","#082830","#3fa8bf"],"tracks":[["Smells Like Teen Spirit","hTWKbfoikeg",301],["In Bloom","PbgKEjNBHqM",255],["Come As You Are","vabnZ9-ex7o",219],["Breed","J6EDW5WFb2M",184],["Lithium","pkcJEvMcnEg",257],["Polly","DrlaVYKWeLU",177],["Territorial Pissings","9yNPgx0swCM",143],["Drain You","AJUpHxlJUNQ",224],["Lounge Act","dZqpol8Yrq8",157],["Stay Away","vnHm-u4IYuo",212],["On a Plain","c023U4oQGr4",196],["Something in the Way","4VxdufqB9zg",232],["Endless, Nameless","uj1PagCfejs",403]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/fd/b9/95fdb9b2-6d2b-92a6-97f2-51c1a6d77f1a/00602527874609.rgb.jpg/600x600bb.jpg"},{"artist":"Adele","title":"25","genre":"Soul Pop","year":2015,"price":"$30","dur":"48 MENIT","vinyl":"#201a16","label":"#d8c8b0","spine":"#5c4a38","bg":["#7a6248","#2a2018","#b09468"],"tracks":[["Hello","YQHsXMglC9A",296],["Send My Love (To Your New Lover)","fk4BbF7B29w",223],["I Miss You","BFC1RrjO1G8",349],["When We Were Young","DDWKuo3gXMQ",291],["Remedy","bov6tmi9I2g",245],["Water Under the Bridge","KllP4GY6q7I",240],["River Lea","vciRWLRWCbQ",225],["Love in the Dark","oytOOA9sOiE",286],["Million Years Ago","_3xmGtFGfws",227],["All I Ask","sonzlE32YVg",272],["Sweetest Devotion","TyAoW20UKGU",252]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/08/8c/24/088c2405-2e33-801b-5c38-e967f2c01e69/191404113974.png/600x600bb.jpg"},{"artist":"Tame Impala","title":"Currents","genre":"Psychedelic","year":2015,"price":"$32","dur":"51 MENIT","vinyl":"#3a1c5c","label":"#c9a0e8","spine":"#5c2c8c","bg":["#6e3aa8","#241040","#e07a3a"],"tracks":[["Let It Happen","pFptt7Cargc",467],["Nangs","c3yEjD_oijw",108],["The Moment","3Qpf9pAkUeI",255],["Yes I'm Changing","D_cMCvudZBs",271],["Eventually","GHe8kKO8uds",319],["Gossip","NF0_IUZIUxs",55],["The Less I Know the Better","2SUwOgmvzK4",219],["Past Life","4kZ2W5f-H3k",228],["Disciples","NTfYYRGTB3g",108],["'Cause I'm a Man","hefh9dFnChY",242],["Reality in Motion","hQN3RH_xWJg",253],["Love/Paranoia","eI2c-Nrgsko",186],["New Person, Same Old Mistakes","_9bw_VtMUGA",362]],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/600x600bb.jpg"}];
 const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let ai=0,ti=0,bag=0,played=new Set(),songsPlayed=0,playing=false,rate=1,pitch=0,seeking=false;
 const audio=$("audio");audio.preservesPitch=false;audio.mozPreservesPitch=false;audio.webkitPreservesPitch=false;
-let shuffle=false,repeatMode=0,favOnly=false,sleepMin=0,sleepTimer=null,mode="full";
+let shuffle=false,repeatMode=0,favOnly=false,sleepMin=0,sleepTimer=null,mode="famous";
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=new Set(store.get("putarFavs",[]));
 let stars=store.get("putarStars",{});
@@ -406,7 +411,7 @@ function setMode(m,autoplay){
  const list=modeAlbums();
  if(list.length&&!list.includes(ai))select(list[0],0,autoplay);
  else render();
- toast(m==="full"?"FULL BEBAS LISENSI ★ lagu utuh dari API Musik hangxn":"Album terkenal — pratinjau resmi 30 detik");
+ toast(m==="full"?"FULL BEBAS LISENSI ★ lagu utuh dari API Musik hangxn":"▶ YOUTUBE — lagu full album terkenal (iklan bisa muncul)");
 }
 $("tabFull").onclick=()=>setMode("full",playing);
 $("tabFamous").onclick=()=>setMode("famous",playing);
@@ -443,8 +448,9 @@ function render(){
  const v=$("vinyl");v.style.background=`radial-gradient(circle,${a.vinyl} 58%,#000 135%)`;
  $("vLabel").style.background=a.label;$("vLabel").textContent=a.artist.toUpperCase();
  $("meta").textContent=`${a.artist} · ${a.genre} · ${a.year}`+(a.full?` · ${a.license}`:"");
- $("playerHead").textContent=a.full?"PEMUTAR — FULL BEBAS LISENSI ★":"PEMUTAR — PRATINJAU 30 DETIK TANPA IKLAN ★";
- $("pvBadge").textContent=a.full?"FULL · "+a.license:"30 DETIK · TANPA IKLAN";
+ $("playerHead").textContent=a.full?"PEMUTAR — FULL BEBAS LISENSI ★":"PEMUTAR — YOUTUBE FULL ★";
+ $("audioWrap").classList.toggle("ytMode",!a.full);
+ $("pvBadge").textContent=a.full?"FULL · "+a.license:"FULL · YOUTUBE";
  $("title").textContent=a.title;
  $("durBadge").textContent=a.dur;
  if(a.full){$("price").dataset.v=0;$("price").textContent="GRATIS ★"}
@@ -468,7 +474,7 @@ function renderTracks(){
   const row=document.createElement("div");row.style.display="flex";row.style.alignItems="center";
   const b=document.createElement("button");b.className="track"+(i===ti?" on":"");
   b.style.animationDelay=(shown*40)+"ms";
-  b.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")}</span><span class="tname">${t[0]}</span><span class="pv">${a.full?fmt(t[2]):"30D"}</span><span class="eq"><i></i><i></i><i></i></span>`;
+  b.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")}</span><span class="tname">${t[0]}</span><span class="pv">${fmt(t[2])}</span><span class="eq"><i></i><i></i><i></i></span>`;
   b.onclick=()=>select(ai,i,true);
   const fb=document.createElement("button");fb.className="favBtn"+(isFav?" on":"");fb.textContent="♥";
   fb.setAttribute("aria-label",(isFav?"Hapus favorit ":"Jadikan favorit ")+t[0]);fb.setAttribute("aria-pressed",isFav);
@@ -508,11 +514,53 @@ function renderHistory(){
   box.appendChild(b);
  });
 }
+/* ===== mesin hybrid: YouTube (album terkenal) + HTML5 audio (FULL bebas) ===== */
+let ytPlayer=null,ytReady=false,ytPending=null;
+function isYT(){return !ALBUMS[ai].full}
+function curTime(){if(isYT())return ytReady&&ytPlayer.getCurrentTime?ytPlayer.getCurrentTime()||0:0;return audio.currentTime||0}
+function curDur(){if(isYT()){const d=ytReady&&ytPlayer.getDuration?ytPlayer.getDuration():0;return d||ALBUMS[ai].tracks[ti][2]||0}return audio.duration||0}
+function pauseAll(){audio.pause();if(ytReady&&ytPlayer.pauseVideo)ytPlayer.pauseVideo()}
+function playCurrent(){
+ if(isYT()){ensureYT(()=>ytPlayer.playVideo());if(!ytReady)ytPending=true}
+ else audio.play().catch(()=>toast("Gagal memutar, coba lagi"));
+}
+function ensureYT(cb){
+ if(ytReady){cb&&cb();return}
+ if(ytPlayer){ytPending=cb||ytPending;return}
+ const create=()=>{
+  ytPlayer=new YT.Player("yt",{videoId:ALBUMS[ai].tracks[ti][1],
+   playerVars:{autoplay:0,controls:1,rel:0,playsinline:1,modestbranding:1},
+   events:{
+    onReady:()=>{ytReady=true;ytPlayer.setVolume(+$("vol").value);applyRate();
+     const p=ytPending;ytPending=null;
+     if(p===true)ytPlayer.playVideo();else if(typeof p==="function")p();},
+    onStateChange:e=>{
+     if(e.data===YT.PlayerState.PLAYING)setPlayingUI(true);
+     else if(e.data===YT.PlayerState.PAUSED)setPlayingUI(false);
+     else if(e.data===YT.PlayerState.ENDED&&isYT())onEnded();
+    },
+    onError:()=>toast("Video YouTube ini diblokir embed, coba lagu berikutnya")
+   }});
+ };
+ if(window.YT&&YT.Player)create();
+ else{window.onYouTubeIframeAPIReady=create;
+  const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc);}
+}
 function loadTrack(autoplay){
  const t=ALBUMS[ai].tracks[ti];
- if(audio.dataset.key!==ai+":"+ti){audio.src=t[1];audio.dataset.key=ai+":"+ti;audio.load()}
- applyRate();loadLyrics();
- if(autoplay){audio.play().catch(()=>toast("Ketuk tombol putar buat mulai ▶"))}
+ if(ALBUMS[ai].full){
+  if(ytReady&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();
+  if(audio.dataset.key!==ai+":"+ti){audio.src=t[1];audio.dataset.key=ai+":"+ti;audio.load()}
+  applyRate();loadLyrics();
+  if(autoplay)audio.play().catch(()=>toast("Ketuk tombol putar buat mulai ▶"));
+ }else{
+  audio.pause();
+  applyRate();loadLyrics();
+  ensureYT(()=>{if(!isYT())return;
+   if(autoplay)ytPlayer.loadVideoById(t[1]);else ytPlayer.cueVideoById(t[1]);
+   ytPlayer.setVolume(+$("vol").value);applyRate();});
+  if(autoplay&&!ytReady)ytPending=true;
+ }
 }
 function select(nAlbum,nTrack,autoplay){
  ai=(nAlbum+ALBUMS.length)%ALBUMS.length;ti=nTrack;
@@ -523,6 +571,7 @@ function select(nAlbum,nTrack,autoplay){
 function applyRate(){
  const r=Math.min(2,Math.max(.25,rate*Math.pow(2,pitch/12)));
  audio.playbackRate=r;
+ if(ytReady&&ytPlayer.setPlaybackRate){const rates=[.25,.5,.75,1,1.25,1.5,1.75,2];ytPlayer.setPlaybackRate(rates.reduce((b,x)=>Math.abs(x-r)<Math.abs(b-r)?x:b,1))}
  $("vinyl").style.setProperty("--spinDur",(1.8/r)+"s");
 }
 function setPlayingUI(on){
@@ -545,7 +594,7 @@ function randomTrack(){
  const idx=ALBUMS[ai].tracks.map((t,i)=>i).filter(i=>i!==ti);
  if(idx.length)select(ai,idx[Math.floor(Math.random()*idx.length)],true);
 }
-$("play").onclick=()=>{if(!playing)sfxAt("ドン!",$("play"));playing?audio.pause():audio.play().catch(()=>toast("Gagal memutar pratinjau, coba lagi"))};
+$("play").onclick=()=>{if(!playing)sfxAt("ドン!",$("play"));playing?pauseAll():playCurrent()};
 $("prevT").onclick=()=>stepTrack(-1);
 $("nextT").onclick=()=>shuffle?randomTrack():stepTrack(1);
 $("addBag").onclick=e=>{
@@ -587,7 +636,7 @@ $("sleepBtn").onclick=()=>{
  $("sleepBtn").textContent=sleepMin?`⏰ TIDUR: ${sleepMin} MENIT`:"⏰ TIDUR: MATI";
  $("sleepBtn").classList.toggle("on",sleepMin>0);$("sleepBtn").setAttribute("aria-pressed",sleepMin>0);
  if(sleepMin){
-  sleepTimer=setTimeout(()=>{if(playing)audio.pause();sleepMin=0;$("sleepBtn").textContent="⏰ TIDUR: MATI";$("sleepBtn").classList.remove("on");toast("Sleep timer: musik dijeda, selamat tidur 😴")},sleepMin*60000);
+  sleepTimer=setTimeout(()=>{if(playing)pauseAll();sleepMin=0;$("sleepBtn").textContent="⏰ TIDUR: MATI";$("sleepBtn").classList.remove("on");toast("Sleep timer: musik dijeda, selamat tidur 😴")},sleepMin*60000);
   toast(`Musik otomatis jeda dalam ${sleepMin} menit`);
  }else toast("Sleep timer mati");
 };
@@ -621,7 +670,7 @@ $("search").addEventListener("input",e=>{
  });
  if(q&&first>=0&&first!==ai)select(first,0,false);
 });
-$("vol").addEventListener("input",e=>{$("volOut").textContent=e.target.value;audio.volume=e.target.value/100});
+$("vol").addEventListener("input",e=>{$("volOut").textContent=e.target.value;audio.volume=e.target.value/100;if(ytReady&&ytPlayer.setVolume)ytPlayer.setVolume(+e.target.value)});
 $("pitch").addEventListener("input",e=>{pitch=+e.target.value;$("pitchOut").textContent=pitch.toFixed(1);applyRate()});
 $("pitch").addEventListener("change",e=>{if(Math.abs(pitch)===8)sfxAt("ギュン!",e.target)});
 $("rpm").addEventListener("click",e=>{
@@ -637,7 +686,7 @@ $("seek").addEventListener("input",e=>{e.target.style.setProperty("--p",(e.targe
 $("seek").addEventListener("change",e=>{
  seeking=false;
  if(+e.target.value>=995)sfxAt("ギュン!",e.target);
- if(audio.duration)audio.currentTime=audio.duration*e.target.value/1000;
+ const d=curDur();if(d){if(isYT()){if(ytReady)ytPlayer.seekTo(d*e.target.value/1000,true)}else audio.currentTime=d*e.target.value/1000}
 });
 document.addEventListener("keydown",e=>{
  if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
@@ -650,7 +699,7 @@ document.addEventListener("keydown",e=>{
  else if(e.key.toLowerCase()==="l")$("likeBtn").click();
 });
 setInterval(()=>{
- const cur=audio.currentTime||0,dur=audio.duration||0;
+ const cur=curTime(),dur=curDur();
  $("tCur").textContent=fmt(cur);$("tRem").textContent="-"+fmt(Math.max(0,dur-cur));
  if(!seeking&&dur){$("seek").value=Math.round(cur/dur*1000);$("seek").style.setProperty("--p",(cur/dur*100)+"%");$("seek").setAttribute("aria-valuetext",fmt(cur)+" dari "+fmt(dur))}
  syncLyrics(cur);
@@ -659,13 +708,14 @@ setInterval(()=>{
 /* ===== audio events ===== */
 audio.addEventListener("play",()=>setPlayingUI(true));
 audio.addEventListener("pause",()=>setPlayingUI(false));
-audio.addEventListener("ended",()=>{
- if(repeatMode===2){audio.currentTime=0;audio.play()}
+function onEnded(){
+ if(repeatMode===2){if(isYT()){ytPlayer.seekTo(0,true);ytPlayer.playVideo()}else{audio.currentTime=0;audio.play()}}
  else if(shuffle)randomTrack();
  else if(repeatMode===1||ti<ALBUMS[ai].tracks.length-1)stepTrack(1);
  else{setPlayingUI(false);toast("Album habis. Nyalakan ULANG buat muter terus 🔁")}
-});
-audio.addEventListener("error",()=>{if(audio.src)toast("Pratinjau gagal dimuat, coba lagu berikutnya")});
+}
+audio.addEventListener("ended",()=>{if(!isYT())onEnded()});
+audio.addEventListener("error",()=>{if(audio.src&&!isYT())toast("Lagu gagal dimuat, coba lagu berikutnya")});
 /* ===== lirik LRCLIB ===== */
 let lyrLines=[],lyrPlain=null,lyrKey="",lyrOffset=0,lyrActive=-1,lyrOpen=true;
 const lyrOffsets=store.get("putarLyrOffsets",{});
@@ -701,7 +751,7 @@ async function loadLyrics(){
   lyrLines.forEach((l,i)=>{
    const d=document.createElement("div");d.className="lyrLine";d.textContent=l.text;d.dataset.i=i;
    d.title="Ketuk pas baris ini bunyi buat sinkron";
-   d.onclick=()=>{lyrOffset=Math.round((l.t-audio.currentTime)*10)/10;lyrOffsets[key]=lyrOffset;store.set("putarLyrOffsets",lyrOffsets);renderLyrOff();syncLyrics(audio.currentTime,true);toast("Lirik disinkronkan ke baris itu ✓")};
+   d.onclick=()=>{lyrOffset=Math.round((l.t-curTime())*10)/10;lyrOffsets[key]=lyrOffset;store.set("putarLyrOffsets",lyrOffsets);renderLyrOff();syncLyrics(curTime(),true);toast("Lirik disinkronkan ke baris itu ✓")};
    box.appendChild(d);
   });
   box.scrollTop=0;
@@ -726,17 +776,18 @@ function setLyrOpen(open){
  $("lyricsBody").style.display=open?"":"none";
  $("lyrToggle").textContent=open?"SEMBUNYIKAN":"TAMPILKAN";
  $("lyrToggle").setAttribute("aria-expanded",open);
- if(open)syncLyrics(audio.currentTime,true);
+ if(open)syncLyrics(curTime(),true);
 }
 $("lyrToggle").onclick=()=>setLyrOpen(!lyrOpen);
-$("lyrBack").onclick=()=>{lyrOffset-=5;lyrOffsets[lyrKey]=lyrOffset;store.set("putarLyrOffsets",lyrOffsets);renderLyrOff();syncLyrics(audio.currentTime,true)};
-$("lyrFwd").onclick=()=>{lyrOffset+=5;lyrOffsets[lyrKey]=lyrOffset;store.set("putarLyrOffsets",lyrOffsets);renderLyrOff();syncLyrics(audio.currentTime,true)};
+$("lyrBack").onclick=()=>{lyrOffset-=5;lyrOffsets[lyrKey]=lyrOffset;store.set("putarLyrOffsets",lyrOffsets);renderLyrOff();syncLyrics(curTime(),true)};
+$("lyrFwd").onclick=()=>{lyrOffset+=5;lyrOffsets[lyrKey]=lyrOffset;store.set("putarLyrOffsets",lyrOffsets);renderLyrOff();syncLyrics(curTime(),true)};
 setLyrOpen(lyrOpen);
 /* link share: ?album=&track= */
 const params=new URLSearchParams(location.search);
 const pAlbum=parseInt(params.get("album")),pTrack=parseInt(params.get("track"));
 if(Number.isInteger(pAlbum)&&ALBUMS[pAlbum]){ai=pAlbum;if(Number.isInteger(pTrack)&&ALBUMS[ai].tracks[pTrack])ti=pTrack}
 played.add(ai);
+applyModeFilter();
 render();
 loadTrack(false);
 /* ===== API Musik hangxn: katalog FULL bebas lisensi ===== */
@@ -748,11 +799,10 @@ fetch("api/albums.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.js
    tracks:fa.tracks.map(t=>[t.title,t.streamUrl,t.durationSec])};
   ALBUMS.push(a);addSpine(a,ALBUMS.length-1);
  });
- const hasParam=Number.isInteger(pAlbum)&&ALBUMS[pAlbum];
- if(hasParam){mode=ALBUMS[ai].full?"full":"famous";applyModeFilter();render()}
- else setMode("full",false);
+ if(Number.isInteger(pAlbum)&&ALBUMS[pAlbum]){ai=pAlbum;if(Number.isInteger(pTrack)&&ALBUMS[ai].tracks[pTrack])ti=pTrack;mode=ALBUMS[ai].full?"full":"famous";applyModeFilter();render();loadTrack(false)}
+ else applyModeFilter();
 }).catch(()=>{mode="famous";applyModeFilter();toast("API Musik gagal dimuat, mode album terkenal aja")});
 </script>
-<!-- putar-v7-api-musik-hangxn-full-bebas-lisensi -->
+<!-- putar-v8-youtube-full-api-hangxn -->
 </body>
 </html>
