@@ -1,6 +1,6 @@
 /* PUTAR service worker — offline shell only.
    Tidak meng-cache audio/video YouTube/Archive/Apple/LRCLIB. */
-const VERSION = "putar-v12";
+const VERSION = "auvalys-v13";
 const SHELL = [
   "./",
   "./index.html",

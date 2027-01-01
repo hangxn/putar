@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffcf3f">
+<meta name="theme-color" content="#1a1410">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="PUTAR">
+<meta name="apple-mobile-web-app-title" content="Auvalys">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>PUTAR — Bilik Dengar Vinyl</title>
-<meta name="description" content="PUTAR: audio-first, album terkenal full via YouTube mini-player + katalog full bebas lisensi, lirik karaoke, antrean, bisa diinstall jadi aplikasi.">
-<meta property="og:title" content="PUTAR — Bilik Dengar Vinyl">
-<meta property="og:description" content="Rak vinyl interaktif gaya anime, pratinjau tanpa iklan + lirik karaoke.">
+<title>Auvalys — Musik Streaming Hangat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Auvalys: audio-first, album terkenal full via YouTube mini-player + katalog full bebas lisensi, lirik karaoke, antrean, bisa diinstall jadi aplikasi.">
+<meta property="og:title" content="Auvalys — Musik Streaming Hangat">
+<meta property="og:description" content="Streaming hangat glassmorphic: album full YouTube Music + katalog bebas lisensi, lirik karaoke.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23111'/%3E%3Ccircle cx='50' cy='50' r='17' fill='%23ffcf3f' stroke='%23111' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%23111'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -346,26 +347,186 @@ input[type=range].mini{height:36px}
  #vinyl.spinning,.logo .disc{animation:none!important}
  .sfx,.spark{display:none!important}
 }
+
+/* ===== Auvalys v13 warm glass ===== */
+:root{--paper:#1a1410;--ink:#fff7ec;--acc:#e8a33d;--bd:1px solid rgba(255,255,255,.12);--sh:0 18px 50px rgba(0,0,0,.45)}
+body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;background:#1a1410;color:#fff7ec;background-image:none}
+#bg{opacity:1;background:radial-gradient(70% 60% at 20% 0%,rgba(232,163,61,.35),transparent 60%),radial-gradient(60% 55% at 90% 20%,rgba(150,80,40,.35),transparent 65%),linear-gradient(180deg,#2a1d13,#1a1410 55%,#120d0a)}
+#bgImg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;filter:blur(60px) saturate(1.2);opacity:.38;transition:opacity .8s}
+#app{grid-template-rows:auto auto minmax(0,1fr) auto auto;padding-left:84px}
+header{gap:12px;padding:14px 22px 6px}
+.logo{background:none;border:0;box-shadow:none;transform:none;color:#fff;font-size:24px;letter-spacing:-.02em;padding:0}
+.logo .disc{background:linear-gradient(145deg,#f5c15c,#b96a2c);border:0;width:34px;height:34px}
+.logo .disc i{background:#1a1410;border:0}
+.tag{display:none}.booth{display:none}
+#search{width:min(340px,32vw);border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:none;color:#fff;backdrop-filter:blur(16px);padding:11px 16px}
+#search::placeholder{color:rgba(255,247,236,.55)}
+.pill{border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:none;backdrop-filter:blur(16px)}
+.pill button{color:rgba(255,247,236,.75);border-radius:999px}
+.pill button.on{background:#fff;color:#1a1410}
+.streak,.avatarF,.winCtl{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 12px;font-weight:800;backdrop-filter:blur(16px)}
+.avatarF{width:38px;height:38px;justify-content:center;background:linear-gradient(145deg,#f5c15c,#b96a2c);color:#1a1410}
+.winCtl{border-radius:12px;color:rgba(255,247,236,.6);letter-spacing:6px;padding:8px 10px}
+#dock{position:fixed;left:16px;top:84px;bottom:110px;width:56px;z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;border-radius:999px;background:rgba(30,20,14,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#dock button{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:rgba(255,247,236,.75);font-size:17px;cursor:pointer}
+#dock button.on{background:#fff;color:#1a1410}
+#dock .dockThumb{width:36px;height:36px;border-radius:10px;overflow:hidden;padding:0}
+#dock .dockThumb img{width:100%;height:100%;object-fit:cover;display:block}
+#dock .dockPlus{border:1px dashed rgba(255,255,255,.35)}
+#hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding:8px 22px 4px;align-items:end}
+.eyebrow{color:#f0b45a;font-weight:800;font-size:13px}.eyebrow span{color:rgba(255,247,236,.55);font-weight:600}
+#greet{font-size:clamp(38px,5vw,64px);line-height:.95;letter-spacing:-.03em;font-weight:800;text-shadow:none;text-transform:none;margin:4px 0}
+#heroSub{color:rgba(255,247,236,.65);font-size:14px;max-width:560px}
+.heroBtns{display:flex;gap:10px;margin-top:14px;align-items:center}
+#heroPlay{background:#fff;color:#1a1410;border:0;border-radius:999px;padding:13px 30px;font-weight:800;font-size:15px;cursor:pointer}
+.glassCircle{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(14px)}
+.heroCards{display:flex;flex-direction:column;gap:10px}
+.glassCard{position:relative;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:14px;backdrop-filter:blur(20px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.glassCard b{display:block;font-size:16px}.glassCard small{color:rgba(255,247,236,.6)}
+.glassCard .gold{color:#f0b45a;font-weight:800;font-size:12px}
+.recapStrips{display:flex}.recapStrips img{width:26px;height:52px;object-fit:cover;border-radius:8px;margin-left:-8px;border:1px solid rgba(255,255,255,.25)}
+.recapStrips img:first-child{margin-left:0}
+#recapX{position:absolute;top:8px;right:10px;background:none;border:0;color:rgba(255,247,236,.6);cursor:pointer;font-size:16px}
+#nextCover{width:54px;height:54px;border-radius:14px;object-fit:cover}
+#nextSkip{margin-left:auto;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1a1410;font-size:18px;cursor:pointer;flex:none}
+main{grid-template-columns:minmax(0,1fr) 400px;padding:4px 22px 6px;gap:8px 22px}
+#stage{display:none}.burstDeco{display:none}
+#deck{width:min(38vh,82%)}
+#sleeve{width:100%;border:1px solid rgba(255,255,255,.15);border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+#vinyl{display:none}#arm{display:none}
+#year{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;box-shadow:none;transform:none;color:rgba(255,247,236,.7);backdrop-filter:blur(14px)}
+#year b{color:#f0b45a;font-size:20px}
+#panel{gap:12px;padding:2px 4px 8px}
+.meta{background:rgba(240,180,90,.18);color:#f0b45a;border:1px solid rgba(240,180,90,.35);border-radius:999px;box-shadow:none;transform:none}
+h1{font-size:clamp(28px,3.4vw,44px);text-transform:none;letter-spacing:-.02em;text-shadow:none}
+.badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;box-shadow:none;color:rgba(255,247,236,.8)}
+.badge:nth-child(2){background:rgba(255,255,255,.08)}
+.price{color:#f0b45a}
+#addBag{background:#fff;color:#1a1410;border:0;border-radius:999px;box-shadow:none}
+#addBag.done{background:#7bc47f}
+.star{color:rgba(255,255,255,.25);-webkit-text-stroke:0;text-shadow:none}.star.on{color:#f0b45a}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.3);backdrop-filter:blur(20px);color:#fff7ec}
+.card h2{color:rgba(255,247,236,.85)}
+.track{color:rgba(255,247,236,.72);border-radius:14px;text-transform:none}
+.track:hover{background:rgba(255,255,255,.08);border-color:transparent;color:#fff}
+.track.on{background:rgba(240,180,90,.2);border-color:rgba(240,180,90,.4);box-shadow:none;color:#fff}
+.eq i{background:#f0b45a}
+.favBtn{color:rgba(255,255,255,.3);-webkit-text-stroke:0}.favBtn.on{color:#ff9a3d}
+#favToggle,#queueClear{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px;box-shadow:none!important;color:#fff}
+#favToggle.on{background:#ff9a3d;color:#1a1410}
+#ytQuery{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:none;color:#fff}
+#ytSearchBtn{background:#fff;color:#1a1410;border:0;border-radius:999px;padding:0 20px;font-weight:800;cursor:pointer}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:999px;color:#fff;box-shadow:none}
+.chip[aria-pressed="true"]{background:#f0b45a;color:#1a1410}
+#audioWrap{border-radius:20px;overflow:hidden}
+#catTabs{display:flex;gap:18px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 4px 8px}
+#catTabs::-webkit-scrollbar{display:none}
+#catTabs button{background:none;border:0;color:rgba(255,247,236,.5);font-weight:700;font-size:13.5px;white-space:nowrap;cursor:pointer;padding:6px 2px}
+#catTabs button.on{color:#fff}
+#catTabs .allShelf{margin-left:auto;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;color:#fff}
+.shelfLabel{color:rgba(255,247,236,.6)}.shelfLabel .jp{color:#f0b45a}
+#rail{height:228px;align-items:stretch;gap:8px;padding:8px 4px;background:none;border:0;box-shadow:none;perspective:none}
+.spine{flex:0 0 58px;height:auto;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:0;overflow:hidden;transform:none;transition:flex-basis .55s cubic-bezier(.22,1,.36,1),filter .3s;background:linear-gradient(180deg,var(--spine,#333),#14100c);box-shadow:0 16px 40px rgba(0,0,0,.45);text-transform:none}
+.spine::before{display:none}
+.spine .bookThumb{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(160deg,var(--label,#e8a33d),var(--spine,#333));box-shadow:none}
+.spine .bookThumb img{opacity:.92}
+.spine .bookThumb b{color:rgba(255,255,255,.85);font-size:18px}
+.spine .bookLabel{position:absolute;left:8px;bottom:12px;z-index:3;margin:0;width:auto;flex:none;flex-direction:column;gap:2px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.spine .bookLabel span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12.5px;font-weight:800;max-height:150px}
+.spine .bookLabel .blTitle{display:none}
+.spine .bookBand{display:none}
+.spine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,6,3,.78));z-index:2;pointer-events:none}
+.spine:hover,.spine:focus-visible{transform:none;filter:brightness(1.12)}
+.spine.on{flex-basis:min(330px,62vw);outline:1px solid rgba(255,255,255,.25);outline-offset:0;filter:none}
+.spine.on .bookLabel{left:18px;bottom:18px}
+.spine.on .bookLabel span{writing-mode:horizontal-tb;transform:none;font-size:21px;max-height:none;white-space:normal}
+.spine.on .bookLabel .blTitle{display:block;font-size:14px;color:rgba(255,247,236,.75);font-weight:600}
+#playerBar{margin:2px 22px 14px;display:grid;grid-template-columns:minmax(180px,1fr) minmax(280px,1.4fr) minmax(180px,1fr);align-items:center;gap:16px;background:rgba(38,26,18,.62);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:10px 22px;backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pbLeft{display:flex;align-items:center;gap:12px;min-width:0}
+#pbCover{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}
+#pbTitle{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pbArtist{color:rgba(255,247,236,.6);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbEq{display:inline-flex;gap:2px;align-items:flex-end;height:11px;margin-left:6px}.pbEq i{width:3px;background:#f0b45a;animation:eq .7s ease-in-out infinite alternate}
+#pbLike{background:none;border:0;color:#ff9a3d;font-size:20px;cursor:pointer}
+.pbCenter{display:flex;flex-direction:column;gap:4px}
+.pbBtns{display:flex;justify-content:center;align-items:center;gap:16px}
+.pbBtns button{background:none;border:0;color:rgba(255,247,236,.85);font-size:17px;cursor:pointer}
+#pbPlay{width:48px;height:48px;border-radius:50%;background:#fff;color:#1a1410;font-size:19px}
+.pbSeek{display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,247,236,.65)}
+.pbSeek input{flex:1;accent-color:#f0b45a}
+.pbRight{display:flex;align-items:center;gap:13px;justify-content:flex-end}
+.pbRight button{background:none;border:0;color:rgba(255,247,236,.8);font-size:16px;cursor:pointer}
+.pbRight input{width:74px;accent-color:#f0b45a}
+footer{display:none}
+#bottomNav{display:none}
+#toast{background:rgba(38,26,18,.9);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:999px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.helpCard{background:#241a12;color:#fff7ec;border:1px solid rgba(255,255,255,.14);border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+@media(max-width:900px){
+ #app{padding-left:0;grid-template-rows:auto auto minmax(0,1fr) auto auto}
+ #dock{left:10px;right:10px;top:auto;bottom:96px;width:auto;height:58px;flex-direction:row;justify-content:space-around;padding:0 10px}
+ #dock .dockThumb,#dock .dockPlus{display:none}
+ header{padding:12px 14px 4px;flex-wrap:wrap}
+ .spacer{display:none}
+ #app{width:100vw;overflow:hidden}
+ #search{order:5;width:100%}
+ .winCtl,.streak,.avatarF{display:none}
+ header .pill{overflow-x:auto;order:6;width:100%;max-width:100%}
+ .heroCards .glassCard{min-width:0}
+ #hero{grid-template-columns:1fr;padding:6px 16px 2px}
+ .heroCards{flex-direction:row}.glassCard{flex:1;padding:11px}
+ #greet{font-size:40px}
+ main{grid-template-columns:minmax(0,1fr);padding:2px 14px}
+ #stage{display:none}
+ #panel{grid-column:1}
+ #rail{height:196px}
+ .spine.on{flex-basis:min(260px,68vw)}
+ #playerBar{margin:2px 10px 10px;grid-template-columns:minmax(0,1fr) auto;border-radius:28px;padding:10px 16px}
+ .pbRight{display:none}.pbSeek{display:none}
+ .pbCenter{flex-direction:row}
+}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}}
 </style>
 </head>
 <body>
-<div id="bg"></div>
+<div id="bg"></div><div id="bgImg"></div>
+<nav id="dock" aria-label="Dock Auvalys">
+<button class="on" data-dock="home" aria-label="Beranda">⌂</button>
+<button data-dock="search" aria-label="Cari">⌕</button>
+<button data-dock="library" aria-label="Pustaka">♫</button>
+<button data-dock="discover" aria-label="Jelajah">◎</button>
+<button data-dock="radio" aria-label="Radio playlist">≋</button>
+<button data-dock="profile" aria-label="Profil">◉</button>
+<button data-dock="settings" aria-label="Pengaturan">⚙</button>
+<span style="flex:1"></span><span id="dockThumbs"></span>
+<button class="dockPlus" data-dock="plus" aria-label="Buat playlist">＋</button></nav>
 <div id="app">
  <header>
-  <div class="logo"><span class="disc"><i></i></span>PUTAR</div>
+  <div class="logo"><span class="disc"><i></i></span>Auvalys</div>
   <div class="tag">Bilik dengar vinyl ★</div>
   <div class="spacer"></div>
-  <input id="search" type="search" placeholder="Cari album / artis" aria-label="Cari album">
+  <input id="search" type="search" placeholder="Cari lagu, artis, atau lirik  ·  Ctrl K" aria-label="Cari lagu, artis, atau lirik">
   <nav class="pill" aria-label="Navigasi">
    <button class="on" id="tabFamous">▶ YOUTUBE</button>
    <button id="tabFull">FULL ★ BEBAS</button>
    <button id="tabShelf">RAK</button>
    <button id="tabBag">TAS <span id="bagCount">0</span></button>
   </nav>
-  <div class="booth"><b>●</b> BOOTH 1 | BEBAS<br>BOGOR, ID</div>
+  <div class="streak" title="Streak dengar">🔥 3</div><div class="avatarF" title="Farhan">F</div><div class="winCtl" aria-hidden="true">— ▢ ✕</div>
  </header>
+<section id="hero">
+ <div><div class="eyebrow">Lagu jam segini <span id="heroTime"></span></div>
+ <div id="greet">Selamat<br>siang</div>
+ <div id="heroSub"></div>
+ <div class="heroBtns"><button id="heroPlay">▶ Putar</button>
+ <button class="glassCircle" id="heroShuffle" aria-label="Acak">⇄</button>
+ <button class="glassCircle" id="heroQueue" aria-label="Tambah ke antrean">☰</button>
+ <button class="glassCircle" id="heroPlus" aria-label="Simpan album">＋</button></div></div>
+ <div class="heroCards">
+  <div class="glassCard" id="recapCard"><div class="recapStrips" id="recapStrips"></div><div><b>Kilas balik</b><small>2026</small><br><small id="recapMin">0 menit didengar</small></div><button id="recapX" aria-label="Tutup kilas balik">×</button></div>
+  <div class="glassCard"><img id="nextCover" alt=""><div style="min-width:0"><span class="gold" id="nextWhen">Berikutnya</span><b id="nextTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">—</b><small id="nextArtist">—</small></div><button id="nextSkip" aria-label="Lewati ke lagu berikutnya">⏭</button></div>
+ </div></section>
  <main>
-  <div id="shelfWrap"><div class="shelfLabel"><span>RAK BUKU ALBUM</span><span class="jp">本棚</span><span class="hint">GESER → · KETUK BUKUNYA</span></div><nav id="rail" aria-label="Rak album"></nav><div id="railEmpty" hidden>Tidak ada album cocok. <button id="railClear" type="button">Bersihkan pencarian</button></div></div>
+  <div id="shelfWrap"><div id="catTabs" role="tablist"></div><div class="shelfLabel"><span>RAK BUKU ALBUM</span><span class="jp">本棚</span><span class="hint">GESER → · KETUK BUKUNYA</span></div><nav id="rail" aria-label="Rak album"></nav><div id="railEmpty" hidden>Tidak ada album cocok. <button id="railClear" type="button">Bersihkan pencarian</button></div></div>
   <section id="stage" aria-label="Panggung dengar">
    <span class="burstDeco" style="top:2%;left:4%;font-size:22px;transform:rotate(-12deg)">キラッ!</span>
    <span class="burstDeco" style="bottom:6%;right:3%;font-size:19px;color:var(--red);transform:rotate(9deg)">ドン!</span>
@@ -435,6 +596,12 @@ input[type=range].mini{height:36px}
    <div class="card" id="histCard"><h2>TERAKHIR DIPUTAR</h2><div id="histList"></div></div>
   </aside>
  </main>
+<div id="playerBar">
+ <div class="pbLeft"><img id="pbCover" alt=""><div style="min-width:0"><div id="pbTitle">Pilih lagu<span class="pbEq"><i></i><i></i><i></i></span></div><div id="pbArtist">Auvalys</div></div><button id="pbLike" aria-label="Suka">♥</button></div>
+ <div class="pbCenter"><div class="pbBtns"><button id="pbShuffle" aria-label="Acak">⇄</button><button id="pbPrev" aria-label="Sebelumnya">⏮</button><button id="pbPlay" aria-label="Putar atau jeda">▶</button><button id="pbNext" aria-label="Berikutnya">⏭</button><button id="pbRepeat" aria-label="Ulang">↻</button></div>
+ <div class="pbSeek"><span id="pbCur">0:00</span><input id="pbSeek" type="range" min="0" max="1000" value="0" aria-label="Posisi lagu"><span id="pbDur">0:00</span></div></div>
+ <div class="pbRight"><button id="pbLyrics" aria-label="Lirik">♪</button><button id="pbQueue" aria-label="Antrean">☰</button><button id="pbEqBtn" aria-label="Equalizer pitch">≋</button><span>🔊</span><input id="pbVol" type="range" min="0" max="100" value="80" aria-label="Volume"><button id="pbPip" aria-label="Miniplayer video">▣</button><button id="pbDevices" aria-label="Perangkat">◉</button><button id="pbFull" aria-label="Layar penuh">⛶</button></div>
+</div>
  <nav id="bottomNav" aria-label="Navigasi aplikasi">
   <button data-nav="rak">💿 RAK</button>
   <button data-nav="putar" class="on">▶ PUTAR</button>
@@ -614,7 +781,7 @@ function render(){
  renderStars();renderTracks();renderHistory();updateLike();
  $("nowIdx").textContent=`${ti+1} / ${a.tracks.length} —`;
  $("nowTitle").textContent=a.tracks[ti][0];
- document.title=`PUTAR — ${a.title} · ${a.artist}`;
+ document.title=`Auvalys — ${a.title} · ${a.artist}`;
  stats();updateMediaSession();
 }
 function renderTracks(){
@@ -912,7 +1079,7 @@ $("sleepBtn").onclick=()=>{
 };
 $("shareBtn").onclick=async()=>{
  const a=ALBUMS[ai],url=`${location.origin}${location.pathname}?album=${ai}&track=${ti}`;
- const data={title:`PUTAR — ${a.tracks[ti][0]}`,text:`Dengerin "${a.tracks[ti][0]}" dari album ${a.title} (${a.artist}) di PUTAR`,url};
+ const data={title:`Auvalys — ${a.tracks[ti][0]}`,text:`Dengerin "${a.tracks[ti][0]}" dari album ${a.title} (${a.artist}) di PUTAR`,url};
  try{
   if(navigator.share){await navigator.share(data)}
   else{await navigator.clipboard.writeText(url);toast("Link lagu disalin, tinggal tempel ↗")}
@@ -1185,10 +1352,91 @@ fetch("api/albums.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.js
  else applyModeFilter();
  renderQueue();
 }).catch(()=>{mode="famous";applyModeFilter();toast("API Musik gagal dimuat, mode album terkenal aja")});
+
+/* ===== Auvalys v13 wiring ===== */
+(function(){
+ const days=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+ function greet(){const d=new Date(),h=d.getHours();
+  const part=h<4?"malam":h<11?"pagi":h<15?"siang":h<19?"sore":"malam";
+  $("greet").innerHTML="Selamat<br>"+part;
+  $("heroTime").textContent="· "+days[d.getDay()]+" "+part+", "+String(h).padStart(2,"0")+"."+String(d.getMinutes()).padStart(2,"0");}
+ greet();setInterval(greet,60000);
+ const totalTracks=ALBUMS.reduce((n,a)=>n+a.tracks.length,0);
+ const totalMin=Math.round(ALBUMS.reduce((n,a)=>n+a.tracks.reduce((m,t)=>m+(t[2]||0),0),0)/60);
+ $("heroSub").textContent=ALBUMS.slice(0,3).map(a=>a.artist).join(", ")+", dan lainnya. "+totalTracks+" lagu, "+Math.floor(totalMin/60)+" jam "+(totalMin%60)+" menit — full YouTube Music + katalog bebas lisensi.";
+ $("recapStrips").innerHTML=ALBUMS.slice(0,3).map(a=>`<img src="${a.cover}" alt="">`).join("");
+ $("dockThumbs").innerHTML=ALBUMS.slice(0,3).map((a,i)=>`<button class="dockThumb" data-album="${i}" aria-label="${a.title}"><img src="${a.cover}" alt=""></button>`).join("");
+ document.querySelectorAll("#dockThumbs button").forEach(b=>b.onclick=()=>select(+b.dataset.album,0,true));
+ let minutes=store.get("auvalysMinutes",0);
+ const showMin=()=>$("recapMin").textContent=Math.round(minutes)+" menit didengar";showMin();
+ setInterval(()=>{if(playing){minutes+=1/60;store.set("auvalysMinutes",minutes);showMin()}},1000);
+ $("recapX").onclick=()=>$("recapCard").style.display="none";
+ const cats=["Baru didengar","Kenalan baru","Selera kamu","Belum selesai","Paling sering","Lingkaran kamu","Rilis baru untuk kamu"];
+ $("catTabs").innerHTML=cats.map((c,i)=>`<button role="tab" class="${i===0?"on":""}" data-cat="${i}">${c}</button>`).join("")+'<button class="allShelf" id="allShelf">Semua rak</button>';
+ $("catTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#catTabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  if(b.id==="allShelf"){$("search").value="";applyModeFilter();return}
+  const i=+b.dataset.cat;
+  if(i===1||i===6)setMode("full",false);else setMode("famous",false);
+  const idx=modeAlbums();if(idx.length)select(idx[i%idx.length],0,false);});
+ $("heroPlay").onclick=()=>$("play").click();
+ $("heroShuffle").onclick=()=>$("shuffleBtn").click();
+ $("heroQueue").onclick=()=>addQueue(ai,ti,null);
+ $("heroPlus").onclick=()=>$("addBag").click();
+ $("nextSkip").onclick=()=>$("nextT").click();
+ const click=id=>()=>$(id).click();
+ $("pbPlay").onclick=click("play");$("pbPrev").onclick=click("prevT");$("pbNext").onclick=click("nextT");
+ $("pbShuffle").onclick=click("shuffleBtn");$("pbRepeat").onclick=click("repeatBtn");$("pbLike").onclick=click("likeBtn");
+ $("pbLyrics").onclick=()=>$("lyricsCard").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});
+ $("pbQueue").onclick=()=>$("queueCard").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});
+ $("pbEqBtn").onclick=()=>$("playerCard").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});
+ $("pbPip").onclick=click("videoToggle");
+ $("pbDevices").onclick=()=>toast("Putar di perangkat ini — lockscreen ikut Media Session ♪");
+ $("pbFull").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+ $("pbVol").oninput=e=>{const v=$("vol");v.value=e.target.value;v.dispatchEvent(new Event("input",{bubbles:true}))};
+ $("pbSeek").oninput=e=>{const sk=$("seek");sk.value=e.target.value;sk.dispatchEvent(new Event("input",{bubbles:true}))};
+ document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("ytQuery").focus();$("ytSearchCard").scrollIntoView({behavior:"smooth",block:"center"})}});
+ $("search").addEventListener("keydown",e=>{if(e.key==="Enter"&&$("search").value.trim()){const q=$("search").value.trim();
+   if(!modeAlbums().some(i=>(ALBUMS[i].artist+" "+ALBUMS[i].title).toLowerCase().includes(q.toLowerCase()))){$("ytQuery").value=q;$("ytSearchForm").requestSubmit();}}});
+ document.querySelectorAll("#dock button[data-dock]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#dock button[data-dock]").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  const k=b.dataset.dock;
+  if(k==="search"){$("ytQuery").focus();$("ytSearchCard").scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(k==="library")setMode("full",false);
+  else if(k==="discover"||k==="radio"){setMode("famous",false);const idx=modeAlbums();select(idx[Math.floor(Math.random()*idx.length)],0,true)}
+  else if(k==="profile")toast("Farhan · Bogor · streak 🔥 3 hari");
+  else if(k==="settings")openHelp();
+  else if(k==="plus")toast("Playlist baru: antrean lu sekarang jadi playlist ♪");
+  else window.scrollTo(0,0);});
+ // accordion hover preview (desktop)
+ let hoverT=null;
+ rail.addEventListener("pointerover",e=>{if(matchMedia("(hover:none)").matches)return;
+  const sp=e.target.closest(".spine");if(!sp||sp.classList.contains("on"))return;
+  clearTimeout(hoverT);hoverT=setTimeout(()=>{const i=[...rail.children].indexOf(sp);if(i>=0&&ALBUMS[i])select(i,0,false)},260)});
+ function syncBar(){
+  const a=ALBUMS[ai];if(!a)return;
+  $("pbTitle").firstChild.textContent=a.tracks[ti][0];
+  $("pbArtist").textContent=a.artist;
+  if($("pbCover").src!==a.cover)$("pbCover").src=a.cover;
+  $("bgImg").style.backgroundImage=`url(${a.cover})`;
+  $("pbPlay").textContent=playing?"⏸":"▶";
+  const cur=curTime(),dur=curDur();
+  $("pbCur").textContent=fmt(cur);$("pbDur").textContent=fmt(dur);
+  if(document.activeElement!==$("pbSeek"))$("pbSeek").value=dur?Math.round(cur/dur*1000):0;
+  const nx=queue.length?ALBUMS[queue[0][0]]:a;
+  const nt=queue.length?ALBUMS[queue[0][0]].tracks[queue[0][1]]:a.tracks[(ti+1)%a.tracks.length];
+  $("nextTitle").textContent=nt[0];$("nextArtist").textContent=nx.artist;
+  if($("nextCover").src!==nx.cover)$("nextCover").src=nx.cover;
+  const left=Math.max(0,dur-cur);
+  $("nextWhen").textContent="Berikutnya"+(playing&&left?", "+fmt(left)+" lagi":"");
+ }
+ setInterval(syncBar,500);syncBar();
+})();
 </script>
 <!-- putar-v9-audio-first-antrean-pwa-native -->
 <!-- putar-v10-cari-ytmusic-rak-buku-3d -->
 <!-- putar-v11-buku-bener-audit-bug -->
 <!-- putar-v12-audit-ui-native -->
+<!-- auvalys-v13-warm-glass -->
 </body>
 </html>
